@@ -1,0 +1,1 @@
+Rooms writeable properties like `name`, `picture`, `url`, `description`, read-only properties like `id`, `present`, `created`.
