@@ -1,5 +1,3 @@
-# Overview
-
 The Scrollback server is concerned with receiving, routing, sending, storing and retrieving messages. The codebase consists of:
 
 - **[[Core]]**, which handles the routing, storing and retrieval of messages
