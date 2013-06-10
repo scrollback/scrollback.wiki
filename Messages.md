@@ -43,7 +43,7 @@ The number of votes received by the message. This field is updated after the mes
 
 ## head
 
-The latest revision of this message. This is udpated after the message has been added.
+The ID of the latest revision (edit) of this message. This is udpated after the message has been added.
 
 ## labels
 
