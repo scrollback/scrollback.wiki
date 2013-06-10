@@ -1,4 +1,4 @@
-The core codebase is in /core/, the entry point is core.js and it's exposed as Node.js module with the following API:
+The core codebase is in /core/, the entry point is core.js and it's exposed as Node.js module. This page discusses the API it exposes. For how it is implemented, see [[Core Implementation]].
 
 ## core.init(gateways)
 
