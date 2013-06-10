@@ -29,8 +29,8 @@ Note: Module APIs are what is exposed through Node require();
 			- room.js - new file, combines and simplified topic and discussion
 		- user/
 			- user.js - parts of existing user.js
-		- post/
-			- post.js - new file, parts of discussion.js
+		- message/
+			- message.js - new file, parts of discussion.js
 		- account/
 			- account.js - new file, parts of user.js
 	- gateways/
@@ -61,10 +61,10 @@ Note: Module APIs are what is exposed through Node require();
 			- irc.js - new file
 		- apn/
 			- apn.js - apple push notification service
-		- gpm/
-			- gpm.js - google push messaging service
-		- wpn/
-			- wpn.js - windows push notifications
+		- gcm/
+			- gcm.js - google cloud messaging for android
+		- wns/
+			- wns.js - windows notification service
 	- apps/
 		- wordpress/
 		- joomla/
@@ -95,7 +95,7 @@ If the room has no owner, allow editing and make the current user owner on save.
 
 ## Core Module API
 In any file, you get a "core" object during initialization, which contains
-"builder" functions for room, user, post and account. Use these functions
+"builder" functions for room, user, message and account. Use these functions
 to access model objects.
 
 For example, to load a single room with id "sandbox", call:
@@ -128,7 +128,7 @@ This would be used like:
 	sandbox.name = 'Alternate Sandbox';
 	sandbox.save();
 
-Similarly, for every resource (room, user, post, account) there are common
+Similarly, for every resource (room, user, message, account) there are common
 cypher files (parameters supplied to the query at execution time are given in
 parantheses):
 
@@ -170,15 +170,15 @@ Read-only properties
 	listenerCount		Integer // rooms listening to me
 	announcerCount		Integer // rooms i'm listening to
 	presentCount		Integer	// number of listeners who are "present"
-	postCount			Integer
+	messageCount			Integer
 	createdAt			Timestamp
-	lastPostAt			Timestamp
+	lastMessageAt			Timestamp
 
 Getter methods
 
 	getListeners()		(params)->[Room]	// room.getListeners.cypher
 	getAnnouncers()		(params)->[Room]	// room.getSpeakers.cypher
-	getPosts()			(params)->[Post]	// room.getPosts.cypher
+	getMessages()			(params)->[Message]	// room.getMessagess.cypher
 
 Setter methods
 
@@ -192,10 +192,10 @@ has the getter methods:
 	getOwnRooms()			(params)->[Room]
 	getOwnAccounts()		(params)->[Account]
 
-### Post
-Note: All the routing magic happens when save() is called on a post object.
-It is implemented in post.save.cypher. It creates new 'reaches' relationships
-between the post and all the rooms and accounts that the post "has reached",
+### Message
+Note: All the routing magic happens when save() is called on a message object.
+It is implemented in message.save.cypher. It creates new 'reaches' relationships
+between the message and all the rooms and accounts that the message "has reached",
 starting with its from and to.
 
 All properties are read-write.
@@ -210,13 +210,13 @@ All properties are read-write.
 	resource			String		// account-specific resource identifier
 	about				String		// optional: id of room invitation is for
 	
-	getRooms()			(params)->[Room]	// rooms this has been posted to.
-	getAccounts()		(params)->[Account]	// post.getAccounts.cypher
+	getRooms()			(params)->[Room]	// rooms this has been sent to.
+	getAccounts()		(params)->[Account]	// message.getAccounts.cypher
 	
 ### Account
 All properties are read-write.
 
-	id					String		// auto-generated GUID
+	id				String		// auto-generated GUID
 	belongs				User
 	listens				Room
 	gateway				String
@@ -230,7 +230,7 @@ The properties of each node are listed.
 	
 ### Room nodes
 
-	id					String
+	id				String
 	name				String
 	type				String
 	picture				String
@@ -239,19 +239,19 @@ The properties of each node are listed.
 
 ### Account nodes
 
-	id					String
+	id				String
 	gateway				String
 	identifier			String
 	present				Boolean
 	params				Text/Json
 
-### Post nodes
+### Message nodes
 
-	id					String
+	id				String
 	type				String
 	text				Text
 	time				Timestamp
-	fromResource		String
+	fromResource			String
 	about				String
 
 ### listens relationships
@@ -268,11 +268,11 @@ The properties of each node are listed.
 
 ### from, to, reaches relationships
 
-	Post -[:from]-> Account
-	Post -[:from]-> Room
-	Post -[:to]-> Room
-	Post -[:reaches]-> Room
-	Post -[:reaches]-> Account
+	Message -[:from]-> Account
+	Message -[:from]-> Room
+	Message -[:to]-> Room
+	Message -[:reaches]-> Room
+	Message -[:reaches]-> Account
 	
 ## Gateway Module API
 All the methods are optional.
@@ -281,10 +281,10 @@ All the methods are optional.
 Initialize the gateway. Make a local reference to the core object.
 		
 	send({id, type, text, time, from, to}, [identifier]) -> ..Boolean
-"From" is the room of the user the post was sent from;
+"From" is the room of the user the message was sent from;
 "To" is the room it was sent to;
 "Type" is text, away/back, invite, join/part
-This function should only be called ONCE per post per gateway, with
+This function should only be called ONCE per message per gateway, with
 all the recipients' account objects in the second parameter.
 
 Returns a promise that resolves true or false depending on sending
@@ -313,7 +313,7 @@ of the user on that network.
 	
 	room.getListeners
 	room.getAnnouncers
-	room.getPosts
+	room.getMessages
 	
 	room.startListening
 	room.stopListening
@@ -321,13 +321,13 @@ of the user on that network.
 	user.getOwnRooms
 	user.getOwnAccounts
 	
-	post.get
-	post.create
-	post.update
-	post.delete
+	message.get
+	message.create
+	message.update
+	message.delete
 	
-	post.getRooms
-	post.getAccounts
+	message.getRooms
+	message.getAccounts
 	
 	account.get
 	account.create
