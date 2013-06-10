@@ -24,4 +24,4 @@ It returns at most 256 results, oldest first. If 'until' is specified, and `sinc
 
 ## room(name|object)
 
-Not implemented: Loads or creates a new [[room|Rooma]] object for performing CRUD operations (admin and user registration) can be performed.
+Not implemented: Loads or creates a new [[room|Rooms]] object for performing CRUD operations (admin and user registration) can be performed.
