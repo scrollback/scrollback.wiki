@@ -24,8 +24,4 @@ It returns at most 256 results, oldest first. If 'until' is specified, and `sinc
 
 ## room(name|object)
 
-Not implemented: Loads or creates a new room object for performing CRUD operations can be performed. Returns a Room object, with writeable properties like `name`, `picture`, `url`, `description`, read-only properties like `id`, `present`, `created` and the following methods:
-
-### Room#getListeners(query)
-
-Returns an array of room objects. The query object can filter on `present`.
+Not implemented: Loads or creates a new [[room|Rooma]] object for performing CRUD operations (admin and user registration) can be performed.
