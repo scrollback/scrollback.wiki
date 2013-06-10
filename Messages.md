@@ -9,11 +9,11 @@ A unique numeric message ID.
 Gateways carry out write actions primarily by sending messages of special types. Message types include:
 
 - **text**: A normal message from a user.
-- **join**: The `from` room wishes to follow the `to` room. Authorization will be checked before the message is routed.
+- **join**: The `from` room wishes to follow the `to` room.
 - **part**: Stops following.
 - **back**: Sent `from` a room `to` rooms it is following, indicating that it has come online.
 - **away**: Gone offline
-- **nick**: A user changes his/her nickname, e.g. by logging in.
+- **nick**: A user changes his/her nickname, e.g. by signing in. [[Sign in]] works through nick messages.
 
 To be implemented later:
 - **call**: Instructs the room to invite someone. The full semantics need to be worked out.
