@@ -1,8 +1,8 @@
-Message objects have properties `id`, `type`, `from`, `to`, `text`, `ref`, `time` and `[[labels]]`.
+Message objects have properties `id`, `type`, `from`, `to`, `text`, `ref`, `time`, `votes`, `head` and `[[labels]]`.
 
 ## id
 
-A unique message ID.
+A unique numeric message ID.
 
 ## type
 
@@ -17,6 +17,7 @@ Gateways carry out write actions primarily by sending messages of special types.
 
 To be implemented later:
 - **call**: Instructs the room to invite someone. The full semantics need to be worked out.
+- **vote**: Up-votes a previous message (indicated by its ID in `ref`)
 - **desc**: Sets a description for a label (indicated by its ID in `ref`)
 - **edit**: An edit to a previous message (indicated by its ID in `ref`). Edits are stored separately from the original message but will be returned by core.read in its place.
 
@@ -35,6 +36,14 @@ Depends on the message type. Currently unused.
 ## time
 
 Unix time, with milliseconds, when the message was received by the server.
+
+## votes
+
+The number of votes received by the message. This field is updated after the message has been added (as votes are received).
+
+## head
+
+The latest revision of this message. This is udpated after the message has been added.
 
 ## labels
 
