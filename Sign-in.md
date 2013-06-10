@@ -5,12 +5,11 @@ Sometimes, one gateway has to authenticate a user using another, e.g. the http g
 In the scenario above, the authentication flow will be:
 
 - the http gateway will use the facebook javascript SDK to obtain the current user's facebook ID and access token.
-- the http gateway will call core.send with the message:
-
-    { type: nick, from: guest-8374, to: guest-8374, time: 139834782347823, auth: {
-        gateway: facebook, id: 'facebook:877398502', token: 'j83yydi...' } }
-
-guest-8374 is the temporary (non-signed-in) ID of the user.
+- the http gateway will call core.send with the message (guest-8374 is the temporary (non-signed-in) ID of the user):
+```javascript
+{ type: nick, from: guest-8374, to: guest-8374, time: 139834782347823, auth: {
+    gateway: facebook, id: 'facebook:877398502', token: 'j83yydi...' } }
+```
 - core.send() will call the facebook gateway's `auth()` function with the id and token. 
 - If the token is valid, gateways.facebook.auth() will call `core.account(id)` to get the room id (which doubles as the user id on scrollback) of that account.
 - gateways.facebook.auth() returns to core.send() the id of an existing user, an authentication error, or an authenticated-but-new-user error.
