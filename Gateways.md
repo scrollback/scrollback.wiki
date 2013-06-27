@@ -4,6 +4,9 @@ Gateways may implement the following methods:
 
 Called when scrollback starts up. This is where any persistent socket connections can be established with external servers.
 
+## add(account)
+Called when the new account of this gateway is added. 
+
 ## send([[message|Messages]], [[accounts]])
 
 Send a message to the external network. Accounts is an array. It doesn't really have to send immediately or at all.
