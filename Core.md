@@ -4,7 +4,7 @@ The core codebase is in /core/, the entry point is core.js and it's exposed as N
 
 This is called by the launcher, and it provides a list of gateways as a hashmap. Each gateway should conform to the [[gateway|Gateways]] API.
 
-## core.send(message, callback)
+## core.message(message, callback)
 
 This is called by gateways. The message object contains the `from` and `to` information necessary for routing. `core.send` identifies the rooms and accounts that should receive the message, adds the message to these rooms' archives and invokes the gateways' `send()` methods for these accounts.
 
