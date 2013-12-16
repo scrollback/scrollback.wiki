@@ -1,4 +1,4 @@
-### Creating Scrollback
+### Creating a Scrollback Room
 
 Type the name of your new room in the space and click ‘claim your room id’
 
