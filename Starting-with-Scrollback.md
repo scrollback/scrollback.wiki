@@ -25,7 +25,7 @@ _Why 'Claim'?: By claiming the room you become the owner of the room. As owner o
 ![Configure scrollback](http://i.imgur.com/Ahy8SbO.png)
 
 
-### Next: [Embedding Scrollback](https://github.com/scrollback/scrollback.github.io/wiki/Embed-in-Website)
+### Next: [[Embedding Scrollback]]
 
 
 ***
