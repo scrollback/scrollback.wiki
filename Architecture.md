@@ -30,7 +30,7 @@ Objects in scrollback can be broadly divided into those that represent persisten
 }
 ```
 
-### [Messages] ###
+### [[Messages]] ###
 
 All messages represent state transitions, but some (currently just 'text') are also entities, that can be queried. All messages have some common fields:
 
@@ -46,7 +46,7 @@ All messages represent state transitions, but some (currently just 'text') are a
 
 Depending on the message type, other fields may be present.
 
-** Text **
+**Text**
 
 ```javscript
   edits:  id or TextMessage
@@ -54,9 +54,9 @@ Depending on the message type, other fields may be present.
   labels: [id or Label]
 ```
 
-** Nick **
+**Nick**
 
-** Room **
+**Room**
 
 ## Labels ##
 
@@ -69,6 +69,9 @@ Depending on the message type, other fields may be present.
 
 ## Query objects ##
 
+In query objects, all fields are optional (although you have to provide at least one).
+
+
 **Messages query**
 
 ```javascript
@@ -78,5 +81,15 @@ Depending on the message type, other fields may be present.
   time: timestamp,
   before: integer,
   after:  integer
+}
+```
+
+**Labels query**
+
+**Rooms/users query**
+
+```javascript
+{
+  id: string
 }
 ```
