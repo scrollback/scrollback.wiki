@@ -1,14 +1,82 @@
-The Scrollback server is concerned with receiving, routing, sending, storing and retrieving messages. The codebase consists of:
+Scrollback is structured as a collection of loosely coupled "apps" that communicate through what we call chained events. Understanding the [[EventEmitter]] would be a good place to start.
 
-- **[[Core]]**, which handles the routing, storing and retrieval of messages
-- **[[Gateways]]**, which send and receive messages to external systems, like websockets-based clients, IRC and 
-- **[[Plugins]]**, which perform custom actions during the routing stage.
+## Object Schema ##
 
-The key entities in the data model are:
+Objects in scrollback can be broadly divided into those that represent persistent, stateful entities such as users and rooms, those that represent state transitions (messages), and those that represent queries for data. Objects that represent state transitions are called [[messages]].
 
-- **[[Messages]]**, which are either normal human-readable messages or system-generated ones like "freeside has joined". Messages have 'from' and 'to' properties.
-- **[[Rooms]]** are the entities 'from' and 'to' which messages are sent. Rooms _listen_ to each other: when a message is sent to a room, it may get forwarded to all its listeners. For routing purposes, each user has a _home room_ (think of it as an inbox) which is also represented as a room.
-- **[[Accounts]]** are representations of external entities such as IRC channels, Facebook groups and email addresses. They contain the identifying and authorizing information used by gateways to send and receive messages to these external networks. Each account is linked to a single room, whose messages it sends and receives.
-- **[[Labels]]** are tags that are applied to messages to help classify them.
+### [Users and rooms](Rooms) ###
 
-Documentation for the Scrollback Javascript client will be added later.
+```javascript
+{
+  /* Mandatory fields */
+  id:      string, /* human readable */
+  name:    string,
+  type:    string(user|room),
+  picture: url:string,
+
+  /* Optional fields */
+  identities: [string], /* alternate 'ids' for lookup */
+  followers:  [id or User], /* affiliation */
+  following:  [id or Room],
+  occupants:  [id or User], /* presence */
+  occupying:  [id or Room],
+  labels:     [id or Label],
+  messages:   [id or TextMessage],
+  owner:      id or User,
+  params: {
+    app1: { /* app-specific configuration */ },
+    app2: { /* app-specific configuration */ }
+  }
+}
+```
+
+### [Messages] ###
+
+All messages represent state transitions, but some (currently just 'text') are also entities, that can be queried. All messages have some common fields:
+
+```javascript
+{
+  id:   string, // guid
+  type: string(text|back|away|join|part|nick|room),
+  from: id or User,
+  to:   [id or Room],
+  time: timestamp 
+}
+```
+
+Depending on the message type, other fields may be present.
+
+** Text **
+
+```javscript
+  edits:  id or TextMessage
+  text:   string,
+  labels: [id or Label]
+```
+
+** Nick **
+
+** Room **
+
+## Labels ##
+
+```javascript
+{
+  id: string,
+  title: string
+}
+```
+
+## Query objects ##
+
+**Messages query**
+
+```javascript
+{
+  from: id,
+  to: id,
+  time: timestamp,
+  before: integer,
+  after:  integer
+}
+```
