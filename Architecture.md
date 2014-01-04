@@ -79,15 +79,23 @@ Depending on the message type, other fields may be present.
 
 **Join/Part**
 ```javascript
+  role: (owners|moderators|followers|follow_requested|none) /* optional */
+  text: string /* optional */
 ```
 
 **Lift/Drop**
 ```javascript
+  role: (owners|moderators|followers|follow_invited|none|banned) /* optional */
+  text: string /* optional */
 ```
 
 **Edit**
 ```javascript
+  edits:  message,
+  text:   string,
+  labels: {id: score}
 ```
+
 ## Labels ##
 
 ```javascript
