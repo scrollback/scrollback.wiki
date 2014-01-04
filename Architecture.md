@@ -49,7 +49,7 @@ All messages represent state transitions, but some (currently just 'text') are a
  - **back**, **away**: The sender changes their own presence status in the room
  - **join**, **part**: The sender changes their own affiliation to the room
  - **kick**: The sender removes another user from the room
- - **lift**, **drop**: The sender changes another user's affiliation to the room
+ - **admit**, **expel**: The sender changes another user's affiliation to the room
  - **room**, **user**: The sender changes room configurations / users preferences
  - **edit**: The sender modifies an existing text message
 
@@ -83,7 +83,7 @@ Depending on the message type, other fields may be present.
   text: string /* optional */
 ```
 
-**Lift/Drop**
+**Admit/Expel**
 ```javascript
   role: (owners|moderators|followers|follow_invited|none|banned) /* optional */
   text: string /* optional */
