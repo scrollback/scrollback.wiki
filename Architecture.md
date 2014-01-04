@@ -10,7 +10,7 @@ Objects in scrollback can be broadly divided into those that represent persisten
 {
   /* Mandatory fields */
   id:      string, /* human readable */
-  name:    string,
+  description:    string,
   type:    string(user|room),
   picture: url:string,
 
@@ -20,7 +20,7 @@ Objects in scrollback can be broadly divided into those that represent persisten
   following:  [id or Room],
   occupants:  [id or User], /* presence */
   occupying:  [id or Room],
-  labels:     [id or Label],
+  labels:     {id: score},
   messages:   [id or TextMessage],
   owner:      id or User,
   params: {
@@ -38,8 +38,8 @@ All messages represent state transitions, but some (currently just 'text') are a
 {
   id:   string, // guid
   type: string(text|back|away|join|part|nick|room),
-  from: id or User,
-  to:   [id or Room],
+  from: id,
+  to:   [id],
   time: timestamp 
 }
 ```
@@ -51,6 +51,7 @@ All messages represent state transitions, but some (currently just 'text') are a
  - **kick**: The sender removes another user from the room
  - **lift**, **drop**: The sender changes another user's affiliation to the room
  - **room**, **user**: The sender changes room configurations / users preferences
+ - **edit**: The sender modifies an existing text message
 
 The message type formerly known as `nick` is replaced with "user".
 
@@ -59,12 +60,32 @@ Depending on the message type, other fields may be present.
 **Text**
 
 ```javscript
-  edits:  id or TextMessage
   text:   string,
-  labels: [id or Label]
+  labels: {id: score}
 ```
 
 **Room/User**
+```javascript
+  room: Room /* or user: User; optional */
+  auth: {
+    app: { /* app-specific configuration */ }
+  }
+```
+
+**Back/Away**
+```javascript
+  text: string /* optional */
+```
+
+**Join/Part**
+```javascript
+```
+
+**Lift/Drop**
+```javascript
+```
+
+**Edit**
 ```javascript
 ```
 ## Labels ##
