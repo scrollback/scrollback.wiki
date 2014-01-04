@@ -44,6 +44,16 @@ All messages represent state transitions, but some (currently just 'text') are a
 }
 ```
 
+**Message Types**
+ - **text**: A piece of communication from a user to the room
+ - **back**, **away**: The sender changes their own presence status in the room
+ - **join**, **part**: The sender changes their own affiliation to the room
+ - **kick**: The sender removes another user from the room
+ - **lift**, **drop**: The sender changes another user's affiliation to the room
+ - **room**, **user**: The sender changes room configurations / users preferences
+
+The message type formerly known as `nick` is replaced with "user".
+
 Depending on the message type, other fields may be present.
 
 **Text**
@@ -54,10 +64,9 @@ Depending on the message type, other fields may be present.
   labels: [id or Label]
 ```
 
-**Nick**
-
-**Room**
-
+**Room/User**
+```javascript
+```
 ## Labels ##
 
 ```javascript
