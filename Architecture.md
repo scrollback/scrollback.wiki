@@ -1,5 +1,11 @@
 Scrollback is structured as a collection of loosely coupled "apps" that communicate through what we call chained events.
 
+- [[Event Emitter]]
+- [[Objects]]
+- [[Messages]]
+- [[Queries]]
+- [[Apps]]
+
 ## Event Emitter ##
 
 The 'core' event emitter exposes two functions:
