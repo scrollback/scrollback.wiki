@@ -1,7 +1,7 @@
-Scrollback is structured as a collection of loosely coupled "apps" that communicate through what we call chained events.
+Scrollback is structured as a collection of loosely coupled "apps" that communicate through 'chained events', exchanging a small set of objects, messages and queries that have well-defined schema.
 
-## 1 [[Event emitter]] ##
-## 2 [[Objects]] ##
-## 3 [[Messages]] ##
-## 4 [[Queries]] ##
-## 5 [[Apps]] ##
+### [[Event emitter]] ###
+### [[Objects]] ###
+### [[Messages]] ###
+### [[Queries]] ###
+### [[Apps]] ###
