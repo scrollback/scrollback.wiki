@@ -1,14 +1,10 @@
-Scrollback is structured as a collection of loosely coupled "apps" that communicate through what we call chained events.
-
-## Event Emitter ##
-
 The 'core' event emitter exposes two functions:
 
-### on(eventType, listener, priority)
+### core.on(eventType, listener, priority)
 
 `eventType` is a string, `listener` is a callback function and `priority` can be a number or the name of a 'priority bucket'. Listeners are invoked by inceasing priority; priority buckets are strings carrying pre-defined values for each event type.
 
-### emit(eventType, payload, callback) ###
+### core.emit(eventType, payload, callback) ###
 
 `payload` is an object containing data describing the event and `callback` will be invoked when all the listeners have completed or if one of the listeners cancelled the event. `callback` receives two arguments, `err` and `data`, in the normal Node.js pattern.
 
