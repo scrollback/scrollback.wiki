@@ -14,7 +14,7 @@ Events can be broadly classified into those that write data, known as [[Messages
 
 In addition, some apps may emit "Custom events" that other apps may listen to; for example, "custom-emitter/sign-up" is raised when a new user account is created.
 
-An important custom event is "http/load" which is raised by the http app. This event is raised when the web client is loaded, and it gives other apps the opportunity to return code to be executed on the client side - for example to display an app configuration form.
+An important custom event is "http/load" which is raised by the http app when the frontend is loaded. Other apps may listen to this to return code to be injected into the client side. For example, an app may use this to display a configuration form for itself.
 
 ### Client event types ###
 
