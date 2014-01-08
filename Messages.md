@@ -23,7 +23,7 @@ When messages serve as event payloads, the event type and message type must matc
  - **join**/**part**: The sender changes their own affiliation to the room
  - **kick**: The sender removes another user from the room
  - **admit**/**expel**: The sender changes another user's affiliation to the room
- - **room**/**user**: The sender changes room configurations / users preferences
+ - **room**/**user**: The sender creates or modifies a room/user account
  - **edit**: The sender modifies an existing text message
  - **init**: The sender initializes a new session or changes an existing one
 
@@ -64,8 +64,7 @@ Labels are specified using the string 'labelid:title-with-hyphens'. Label scores
 
 **Room/User**
 ```javascript
-  room: Room /* or user: User; optional */
-  old: Room/User /* may be null */
+  changes: Room/User /* all fields optional unless creating */
 ```
 
 **Edit**
