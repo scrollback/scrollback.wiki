@@ -6,6 +6,9 @@ All messages represent state transitions; Text messages are also entities that c
   type: string(text|back|away|join|part|kick|admit|expel|room|user|edit|init),
   from: id,
   to:   id,
+  user: User,
+  room: Room,
+  mentions: [string],
   time: timestamp,
   session: string /* the session id */
 }
