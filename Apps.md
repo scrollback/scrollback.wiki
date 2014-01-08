@@ -1,4 +1,4 @@
-This is a non-exhaustive list; more apps are constantly being added.
+This is a non-exhaustive list; more apps are constantly being added. This list is in the order of priority.
 
 ## Current apps ##
 
@@ -44,7 +44,7 @@ Using an external Java process, it detects conversations and labels messages acc
 ### http ###
 Handles the websockets endpoint and http requests, maintains sessions, sends outgoing messages.
 - Listens to: all messages
-- Emits: all messages and queries
+- Emits: all messages and queries, custom http/config query.
 
 ### irc ###
 Handles the websockets endpoint and http requests, maintains sessions, sends outgoing messages.
@@ -72,6 +72,15 @@ Stores a cache of rooms and users.
 Stores messages, maintains rooms and users, handles queries.
 - Listens to: all messages and queries
 - Throws: ERR_DATABASE (for queries only)
+
+### analytics ###
+Uses the google analytics API to store analytics data.
+- Listens to: all messages and queries
+
+### custom-emitter ###
+Raises custom events, e.g. 'custom-emitter/sign-up' for apps that are only interested in 'user' properties that are sign ups, or for backward compatibility reasons.
+- Listens to: all messages
+- Emits: several messages
 
 ## Deprecated apps ##
 
