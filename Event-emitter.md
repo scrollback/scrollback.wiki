@@ -1,4 +1,4 @@
-The 'core' event emitter exposes two functions:
+Both the server and client are built around 'core' event emitters. They expose two functions:
 
 ### core.on(eventType, listener, priority)
 
@@ -8,9 +8,17 @@ The 'core' event emitter exposes two functions:
 
 `payload` is an object containing data describing the event and `callback` will be invoked when all the listeners have completed or if one of the listeners cancelled the event. `callback` receives two arguments, `err` and `data`, in the normal Node.js pattern.
 
-### Event types ###
+### Server event types ###
 
-Events can be broadly classified into those that write data, known as Messages, and those that read data, known as Queries. See below for the full list of messages and queries.
+Events can be broadly classified into those that write data, known as [[Messages]], and those that read data, known as [[Queries]]. See those pages for a full list.
+
+In addition, some apps may emit "Custom events" that other apps may listen to; for example, "custom-emitter/sign-up" is raised when a new user account is created.
+
+An important custom event is "http/load" which is raised by the http app. This event is raised when the web client is loaded, and it gives other apps the opportunity to return code to be executed on the client side - for example to display an app configuration form.
+
+### Client event types ###
+
+(This section is under planning)
 
 ### How it works ###
 
