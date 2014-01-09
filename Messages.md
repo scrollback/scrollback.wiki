@@ -16,7 +16,7 @@ All messages represent state transitions; Text messages are also entities that c
 
 ### Message types ###
 
-When messages serve as event payloads, the event type and message type must match; i.e. a 'text' event is emitted with a 'text' message as payload, a 'back' event with a 'back' message etc.
+When messages serve as event payloads, the event type and message type are related; On the server they must match exactly, i.e. a 'text' event is emitted with a 'text' message as payload, a 'back' event with a 'back' message etc. On the client, the 'text' event can be the payload for both the 'text-up' and 'text-down' events, 'back' for 'back-up' and 'back-down' events, etc.
 
  - **text**: A piece of communication from a user to the room
  - **back**/**away**: The sender changes their own presence status in the room
