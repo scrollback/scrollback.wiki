@@ -14,11 +14,22 @@ Events can be broadly classified into those that write data, known as [[Messages
 
 In addition, some apps may emit "Custom events" that other apps may listen to; for example, "custom-emitter/sign-up" is raised when a new user account is created.
 
-An important custom event is "http/load" which is raised by the http app when the frontend is loaded. Other apps may listen to this to return code to be injected into the client side. For example, an app may use this to display a configuration form for itself.
+Two important custom events are "http/config" and "http/scripts" which are raised by the http app soon after all the apps are initialized. Other apps may listen to this to return html and scripts to be injected into the client side. For example, an app may use this to display a configuration form for itself.
 
 ### Client event types ###
 
-(This section is under planning)
+The client core will have the same [[queries]] as the server side. Each server-side [[message]] corresponds to two messages on the client, one each for the up and down directions (to and from the server). For example, 'text-up' and 'text-down' events. The payload for both is a text message.
+
+There are also several custom events on the client side, corresponding to the client-side apps.
+
+#### socket app ####
+- **socket/connect**: A socket connection is established. The payload is empty.
+- **socket/disconnect**: The connection was lost. The payload is empty.
+
+#### ui app ####
+- **ui/ready**: UI rendering (initial or after a navigation event) is completed; the payload has one property, 'view', which is a string that may be one of 'chat', 'roomconfig', 'roominfo', 'roomlist', 'userinfo', 'userlist' or 'userconfig'.
+- **ui/navigate**: User began navigation (the current view is being unloaded). The from and to views are in the payload.
+- **ui/menu**: UI
 
 ### How it works ###
 
