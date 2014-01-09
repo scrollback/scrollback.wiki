@@ -14,7 +14,7 @@ All messages represent state transitions; Text messages are also entities that c
 }
 ```
 
-## Message Types ###
+### Message types ###
 
 When messages serve as event payloads, the event type and message type must match; i.e. a 'text' event is emitted with a 'text' message as payload, a 'back' event with a 'back' message etc.
 
