@@ -47,7 +47,7 @@ Handles the websockets endpoint and http requests, maintains sessions, sends out
 - Emits: all messages and queries, custom http/config query.
 
 ### irc ###
-Handles the websockets endpoint and http requests, maintains sessions, sends outgoing messages.
+Handles the connections to IRC servers, sends outgoing messages.
 - Listens to: all messages
 - Emits: most messages; rooms query (on init)
 
