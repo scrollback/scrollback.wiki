@@ -31,50 +31,50 @@ All messages except `init` and `user` are sent to a room and may be forwarded to
 
 Depending on the message type, other fields may be present.
 
-**Text**
+#### Text
 ```javscript
   text:   string,
   labels: {id_title: score}
 ```
 Labels are specified using the string 'labelid:title-with-hyphens'. Label scores are numbers.
 
-**Back/Away**
+#### Back/Away
 ```javascript
   text: string /* optional */
 ```
 
-**Join/Part**
+#### Join/Part
 ```javascript
   role: (owners|moderators|followers|follow_requested|none) /* optional */
   text: string /* optional */
 ```
 
-**Kick**
+#### Kick
 ```javascript
   ref:  id /* The user being kicked */
   text: string /* optional */
 ```
 
-**Admit/Expel**
+#### Admit/Expel
 ```javascript
   ref:  id /* The user being admitted or expelled */
   role: (owners|moderators|followers|follow_invited|none|banned) /* optional */
   text: string /* optional */
 ```
 
-**Room/User**
+#### Room/User
 ```javascript
   changes: Room/User /* all fields optional unless creating */
 ```
 
-**Edit**
+#### Edit
 ```javascript
   ref:    id,
   text:   string,
   labels: {labelId: score}
 ```
 
-**Init**
+#### Init
 
 ```javascript
   nick: string,
