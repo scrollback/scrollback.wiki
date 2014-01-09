@@ -18,9 +18,9 @@ Two important custom events are "http/config" and "http/scripts" which are raise
 
 ### Client event types ###
 
-The client core will have the same [[queries]] as the server side. Each server-side [[message]] corresponds to two messages on the client, one each for the up and down directions (to and from the server). For example, 'text-up' and 'text-down' events. The payload for both is a text message.
+The client core will have the same [[queries]] as the server side. Each server-side message corresponds to two [[messages]] on the client, one each for the up and down directions (to and from the server). For example, 'text-up' and 'text-down' events. The payload for both is a text message.
 
-There are also several custom events on the client side, corresponding to the client-side apps.
+There are also several custom events on the client side, corresponding to the [[client-side apps|Client]].
 
 #### socket app ####
 - **socket/connect**: A socket connection is established. The payload is empty.
