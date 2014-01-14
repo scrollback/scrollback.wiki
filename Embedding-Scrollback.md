@@ -6,4 +6,4 @@
 ### **Step two: Paste this code in your websites HTML (example: [Embed Scrollback room in website](http://jsbin.com/AmUkekUL/1/edit)**)
 
 
-### **Next: [Embedding (Scrollback)script in a Wordpress Site ](http://www.labnol.org/software/javascript-in-wordpress/)**
+### **Next: [Embedding any script (including Scrollback) in a Wordpress Site ](http://www.labnol.org/software/javascript-in-wordpress/)**
