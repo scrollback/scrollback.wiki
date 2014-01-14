@@ -1,9 +1,10 @@
-### **Step one:** Copy the script for your room
+### Step one: Go to your room’s page on Scrollback, click the Embed button and copy the script
 
  ![Copy Code](http://i.imgur.com/0tkidKe.png)
-     
 
-### **Step two: Paste this code in your websites HTML (example: [Embed Scrollback room in website](http://jsbin.com/AmUkekUL/1/edit)**)
+### Step two: Open your website’s HTML and paste the code before the </head> closing tag
 
+#### See an example
+[Sample website HTML with Scrollback](http://jsbin.com/AmUkekUL/1/edit))
 
-### **On Wordpress? [Embed any script (including Scrollback) in a Wordpress Site ](http://www.labnol.org/software/javascript-in-wordpress/)**
+#### On Wordpress? [Embed any script (including Scrollback) in a Wordpress Site ](http://www.labnol.org/software/javascript-in-wordpress/)**
