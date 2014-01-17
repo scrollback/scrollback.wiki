@@ -13,7 +13,7 @@ Actions represent state transitions; The text action is also an entity that can 
 }
 ```
 
-### Actioin types ###
+### Action types ###
 
 Actions serve as event payloads, i.e. a 'text' event is emitted with a 'text' action as payload, a 'back' event with a 'back' event etc. On the client, the 'text' event can be the payload for both the 'text-up' and 'text-down' events, 'back' for 'back-up' and 'back-down' events, etc.
 
