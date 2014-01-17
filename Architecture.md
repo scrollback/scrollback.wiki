@@ -2,6 +2,6 @@ Scrollback is structured as a collection of loosely coupled "apps" that communic
 
 ### [[Events]] ###
 ### [[Objects]] ###
-### [[Messages]] ###
+### [[Actions]] ###
 ### [[Queries]] ###
 ### [[Apps]] ###
