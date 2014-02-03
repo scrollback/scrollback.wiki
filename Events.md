@@ -10,7 +10,7 @@ Both the server and client are built around 'core' event emitters. They expose t
 
 ### Server event types ###
 
-Events can be broadly classified into those that write data, known as [[Messages]], and those that read data, known as [[Queries]]. See those pages for a full list.
+Events can be broadly classified into those that write data, known as [[Actions]], and those that read data, known as [[Queries]]. See those pages for a full list.
 
 In addition, some apps may emit "Custom events" that other apps may listen to; for example, "custom-emitter/sign-up" is raised when a new user account is created.
 
@@ -18,7 +18,7 @@ Two important custom events are "http/config" and "http/scripts" which are raise
 
 ### Client event types ###
 
-The client core will have the same [[queries]] as the server side. Each server-side message corresponds to two [[messages]] on the client, one each for the up and down directions (to and from the server). For example, 'text-up' and 'text-down' events. The payload for both is a text message.
+The client core will have the same [[Queries]] as the server side. Each server-side action corresponds to two [[Actions]] on the client, one each for the up and down directions (to and from the server). For example, 'text-up' and 'text-down' events. The payload for both is a text message.
 
 There are also several custom events on the client side, corresponding to the [[client-side apps|Client]].
 
