@@ -76,8 +76,8 @@ Labels are specified using the string 'labelid:title-with-hyphens'. Label scores
 ### Init
 
 ```javascript
-  nick: string,
-  user: User,
+  suggestedNick: string, /* a suggested nickname for this user */
+  old: User, /* the guest user; 'user' will be populated with the logged in user's info */
   occupantof: [Room],
   memberof: [Room],
   auth: { app: { /* app-specific identity information */ } }
