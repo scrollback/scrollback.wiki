@@ -81,5 +81,6 @@ Labels are specified using the string 'labelid:title-with-hyphens'. Label scores
   occupantof: [Room],
   memberof: [Room],
   auth: { app: { /* app-specific identity information */ } }
+  sessionId: string /* a session id that might be relevant to some gateway app */
 ```
 An init action is emitted by interactive 'gateway' apps, to signal the creation or update of a user session. Other apps, such as  storage apps, are responsible for adding the other properties.
