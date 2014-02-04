@@ -63,7 +63,7 @@ Labels are specified using the string 'labelid:title-with-hyphens'. Label scores
 
 ### Room/User
 ```javascript
-  changes: Room/User /* all fields optional unless creating */
+  old: Room/User /* the old room or user, loaded by entity-loader; The 'room' or 'user' property will contain new data. */
 ```
 
 ### Edit
