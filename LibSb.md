@@ -1,6 +1,8 @@
 LibSb is a chaining Event Emitter with some additional methods to trigger internal events that are handled by built-in client-side apps.
 
-## Client-only apps ##
+## Apps ##
+
+### Client-only ###
 
 - **cache**: Stores information about the current user, their memberships and presence, and the rooms, texts and labels they have seen. Acts as the "storage" app on the client side. Uses LocalStorage.
 
@@ -10,12 +12,14 @@ LibSb is a chaining Event Emitter with some additional methods to trigger intern
 
 - **admin**: Handles administration options like banning people and hiding messages.
 
-## Client-and-server apps ##
+### Client-and-server ###
 All server-side apps that support per-room configuration or per-user preferences provide configuration UI and client-side code to drive interactivity.
 
 - **persona-login**: Handles login.
 
 ## Properties
+
+Properties of the libsb object provide access to most frequently used data in a synchronous manner.
 
 - **user**: the current user
 - **rooms**: an array of rooms that are open in this page.
@@ -23,6 +27,8 @@ All server-side apps that support per-room configuration or per-user preferences
 - **memberOf**: an array of rooms the current user is a member of. The ‘role’ property may be ‘member’, ‘owner’, etc.
 
 ## Methods ##
+
+These methods are provided by the interface app, and are the primary means for consumers to interact with libsb.
 
 - **connect(host, options)**
 Establishes a socket connection. Host defaults to https://scrollback.io. Options currently supports only one property, ‘suggestedNick’.
@@ -75,4 +81,9 @@ LibSb consumers can listen to these and use the events to trigger navigation.
 - **prefs-submit**: Emitted by the interface, when a user preferences form was submitted.
 - **prefs-cancel**: Emitted by the interface, when a user preferences form was cancelled.
 
+Events emitted when the properties of libsb (user, rooms, occupantOf, memberOf) are updated.
+- **user-update**
+- **rooms-update**
+- **occupantof-update**
+- **memberof-update**
 
