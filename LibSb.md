@@ -1,38 +1,61 @@
 LibSb is a chaining Event Emitter with some additional methods to trigger internal events that are handled by built-in client-side apps.
 
-## Apps ##
+## Client-only apps ##
 
-### cache ###
-Stores information about the current user, their memberships and presence, and the rooms, texts and labels they have seen. Acts as the "storage" app on the client side. Uses LocalStorage.
+- **cache**: Stores information about the current user, their memberships and presence, and the rooms, texts and labels they have seen. Acts as the "storage" app on the client side. Uses LocalStorage.
 
-### socket ###
-Establishes and maintains socket connections with the server, takes care of transparently routing actions to the server and triggering callbacks with returned data. Uses sockjs.
+- **socket**: Establishes and maintains socket connections with the server, takes care of transparently routing actions to the server and triggering callbacks with returned data. Uses sockjs.
 
-### config-manager ###
-Server-side apps may inject configuration UI to be displayed in the /room/edit page; This app encapsulates and serves these.
+- **interface**: Provides the public JavaScript interface into libsb. It provides methods that clients can call (in preference to calling `.on()` and `.emit()`.
 
-### script-manager ###
-Server-side apps may also inject scripts to be executed on the client side. This app manages them.
+- **admin**: Handles administration options like banning people and hiding messages.
 
-### interface ###
-Provides the public JavaScript interface into libsb. It provides methods that clients can call (in preference to calling `.on()` and `.emit()`.
+## Client-and-server apps ##
+All server-side apps that support per-room configuration or per-user preferences provide configuration UI and client-side code to drive interactivity.
+
+- **persona-login**: Handles login.
+
+## Properties
+
+- **user**: the current user
+- **rooms**: an array of rooms that are open in this page
+- **occupantOf**: an array of rooms the current user is present in. This includes everything in rooms as well as rooms that may be open on other tabs
+- **memberOf**: an array of rooms the current user is a member of. The ‘role’ property may be ‘member’, ‘owner’, etc.
 
 ## Methods ##
 
-### libsb.connect(host) ###
-Establishes a socket connection. Host defaults to https://scrollback.io.
+- **connect(host, options)**
+Establishes a socket connection. Host defaults to https://scrollback.io. Options currently supports only one property, ‘suggestedNick’.
 
-### libsb.disconnect() ###
+- **disconnect()**
 Disconnects.
 
-### libsb.isConnected() ###
+- **isConnected()**
 Returns immediately with true or false.
 
-### libsb.getTexts(query, cb) ###
-Encapsulates a getTexts query. May be served by the cache. Query specifies a time and the number of messages before and after; this may be converted into two queries with 'since' and 'until' when transmitting to the server.
+- **getTexts(query, cb)**
+Encapsulates a getTexts query. May be served by the cache. Query specifies a time and the number of messages before and after; if the time is null, the current time will be used.
 
-### libsb.watch(query, cb) ###
-The query is identical to getTexts
+- **watch(query, wid, cb)**
+The query is identical to getTexts, except that the callback will be triggered multiple times, as more data becomes available. The first callback will be happen immediately with the texts that are available in the cache. If watching the current time, callback will be triggered repeatedly until unwatch() is called.
 
+Returns a watch id (wid). An existing wid can be optionally passed as an argument, to instruct that it should be reused (the old watch will be cancelled).
+
+- **unwatch(wid)** Cancels a watch (stops the callback from being triggered).
+
+- **getLabels(query, cb)**:
+
+- **getRoom(id, cb)**: Retrieves room info.
+
+- **getUser(id, cb)**: Retrieves a single user record; to get the current user’s info, use the user property instead.
 
 ## Events
+
+- **connected**: Emitted by socket after connection is established
+- **disconnected**: Emitted by socket on intentional or accidental disconnection.
+- **auth-menu**: Emitted by interface to request all apps providing login to advertize this capability.
+- **user-menu**: Emitted by interface; apps providing user-specific actions respond to this.
+- **text-menu**: Emitted by interface; call for text-specific actions.
+- **config-submitted**: Emitted by the interface, when
+
+
