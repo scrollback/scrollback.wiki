@@ -6,8 +6,9 @@ All fields are optional in query objects (although you have to provide at least 
 {
   to: id,
   label: string,
-  since: timestamp,
-  until: timestamp,
+  time: timestamp,
+  before: integer,
+  after: integer,
 }
 ```
 Returns an array of Text Messages, sorted by time. If neither since nor until are provided, the most recent messages are returned.
