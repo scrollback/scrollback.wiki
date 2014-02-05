@@ -25,31 +25,23 @@ Properties of the libsb object provide access to most frequently used data in a 
 - **rooms**: an array of rooms that are open in this page.
 - **occupantOf**: an array of rooms the current user is present in. This includes everything in rooms as well as rooms that may be open on other tabs
 - **memberOf**: an array of rooms the current user is a member of. The ‘role’ property may be ‘member’, ‘owner’, etc.
+- **isConnected**: connected to the server or not.
 
 ## Methods ##
 
 These methods are provided by the interface app, and are the primary means for consumers to interact with libsb.
 
-- **connect(host, options)**
-Establishes a socket connection. Host defaults to https://scrollback.io. Options currently supports only one property, ‘suggestedNick’.
+- **connect(host, options)**: Establishes a socket connection. Host defaults to https://scrollback.io. Options currently supports only one property, ‘suggestedNick’.
 
-- **disconnect()**
-Disconnects.
+- **disconnect()**: Disconnects.
 
-- **isConnected()**
-Returns immediately with true or false.
+- **getTexts(query, cb)**: Encapsulates a getTexts query. May be served by the cache. Query specifies a time and the number of messages before and after; if the time is null, the current time will be used.
 
-- **getTexts(query, cb)**
-Encapsulates a getTexts query. May be served by the cache. Query specifies a time and the number of messages before and after; if the time is null, the current time will be used.
-
-- **watch(query, wid, cb)**
-The query is identical to getTexts, except that the callback will be triggered multiple times, as more data becomes available. The first callback will be happen immediately with the texts that are available in the cache. If watching the current time, callback will be triggered repeatedly until unwatch() is called.
-
-Returns a watch id (wid). An existing wid can be optionally passed as an argument, to instruct that it should be reused (the old watch will be cancelled).
+- **watch(query, wid, cb)**: Sets up a ‘watch’ and returns its id (wid). **Query** is identical to the one in getTexts. Optionally, an existing watch id can be passed as an argument to instruct that it should be reused (the old watch will be cancelled). The **callback** will be triggered multiple times (unlike getTexts), as more data becomes available; the first call will be happen immediately with what’s available in the cache. If watching the current time, callback will be triggered repeatedly when texts are received until unwatch() is called.
 
 - **unwatch(wid)** Cancels a watch (stops the callback from being triggered).
 
-- **getLabels(query, cb)**: Returns labels matching the criteria.
+- **getLabels(query, cb)**: Query specifies a time and number of labels before and after, or a search string ‘q’. Returns labels matching the criteria.
 
 - **getOccupants(rid, cb)**: Returns occupants of the given room.
 
