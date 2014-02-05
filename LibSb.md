@@ -18,7 +18,7 @@ All server-side apps that support per-room configuration or per-user preferences
 ## Properties
 
 - **user**: the current user
-- **rooms**: an array of rooms that are open in this page
+- **rooms**: an array of rooms that are open in this page.
 - **occupantOf**: an array of rooms the current user is present in. This includes everything in rooms as well as rooms that may be open on other tabs
 - **memberOf**: an array of rooms the current user is a member of. The ‘role’ property may be ‘member’, ‘owner’, etc.
 
@@ -43,19 +43,36 @@ Returns a watch id (wid). An existing wid can be optionally passed as an argumen
 
 - **unwatch(wid)** Cancels a watch (stops the callback from being triggered).
 
-- **getLabels(query, cb)**:
+- **getLabels(query, cb)**: Returns labels matching the criteria.
 
-- **getRoom(id, cb)**: Retrieves room info.
+- **getOccupants(rid, cb)**: Returns occupants of the given room.
 
-- **getUser(id, cb)**: Retrieves a single user record; to get the current user’s info, use the user property instead.
+- **getMembers(rid, cb)**: Returns members of the room.
+
+- **getRooms(query, cb)**: Searches for rooms according to provided criteria.
+
+- **enter(rid, cb), leave(rid, cb)**: Enters or leaves a room. Emits away or back actions and loads and caches room info.
+
+- **join(rid, cb), part(rid, cb)**: Joins or parts a room. Emits join or part actions and loads and caches room info.
+
+- **addConfigForm(rid, element)**: Adds the room configuration HTML into the provided DOM element.
+
+- **addPrefsForm(rid, element)**: Inserts the user preferences HTML into the provided DOM element.
 
 ## Events
+
+All queries on the server side are available on the client as well; all actions are replaced with -up and -dn variants. See [[Events]] for details. In addition, the following events are used in client-side code.
 
 - **connected**: Emitted by socket after connection is established
 - **disconnected**: Emitted by socket on intentional or accidental disconnection.
 - **auth-menu**: Emitted by interface to request all apps providing login to advertize this capability.
 - **user-menu**: Emitted by interface; apps providing user-specific actions respond to this.
 - **text-menu**: Emitted by interface; call for text-specific actions.
-- **config-submitted**: Emitted by the interface, when
+
+LibSb consumers can listen to these and use the events to trigger navigation.
+- **config-submit**: Emitted by the interface, when a room configuration form was submitted.
+- **config-cancel**: Emitted by the interface, when a room configuration form was cancelled.
+- **prefs-submit**: Emitted by the interface, when a user preferences form was submitted.
+- **prefs-cancel**: Emitted by the interface, when a user preferences form was cancelled.
 
 
