@@ -55,7 +55,7 @@ These methods are provided by the interface app, and are the primary means for c
 
 - **addConfigForm(rid, element)**: Adds the room configuration HTML into the provided DOM element.
 
-- **addPrefsForm(rid, element)**: Inserts the user preferences HTML into the provided DOM element.
+- **addPreferForm(rid, element)**: Inserts the user preferences HTML into the provided DOM element.
 
 ## Events
 
@@ -70,8 +70,8 @@ All queries on the server side are available on the client as well; all actions 
 LibSb consumers can listen to these and use the events to trigger navigation.
 - **config-submit**: Emitted by the interface, when a room configuration form was submitted.
 - **config-cancel**: Emitted by the interface, when a room configuration form was cancelled.
-- **prefs-submit**: Emitted by the interface, when a user preferences form was submitted.
-- **prefs-cancel**: Emitted by the interface, when a user preferences form was cancelled.
+- **prefer-submit**: Emitted by the interface, when a user preferences form was submitted.
+- **prefer-cancel**: Emitted by the interface, when a user preferences form was cancelled.
 
 Events emitted when the properties of libsb (user, rooms, occupantOf, memberOf) are updated.
 - **user-update**
