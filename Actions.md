@@ -33,9 +33,12 @@ Depending on the action type, other fields may be present.
 ```javscript
   text:   string,
   mentions: [string],
-  labels: {id_title: score}
+  labels: {"id:title": score},
+  editInverse: [ {text: string, labels: {"id:title": score or null} }, ... ]
 ```
 Labels are specified using the string 'labelid:title-with-hyphens'. Label scores are numbers.
+
+Edit inverse is an array of "undo" operations that reverses the edits that have been made on this text. Undo objects may have "text" and/or "label" properties. Text is the content it had before the corresponding edit was performed; Labels is a hash of labels that were changed in the edit, and contain the scores corresponding to each label before the edit. If the label was added by the edit, i.e. it did not exist previously, its value in the undo object will be null.
 
 ### Back/Away
 ```javascript
