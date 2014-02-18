@@ -51,17 +51,12 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
   text: string /* optional */
 ```
 
-### Kick
-```javascript
-  ref:  id /* The user being kicked */
-  text: string /* optional */
-```
-
 ### Admit/Expel
 ```javascript
   ref:  id /* The user being admitted or expelled */
   role: (owners|moderators|followers|follow_invited|none|banned) /* optional */
   text: string /* optional */
+  expires: timestamp /* optional; reverse this admit/expel after this timestamp */
 ```
 
 ### Room/User
