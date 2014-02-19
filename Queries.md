@@ -18,8 +18,10 @@ Returns an array of Text Messages, sorted by time. If neither since nor until ar
 ```javascript
 {
   room: id,
-  since: timestamp,
-  until: timestamp
+  time: timestamp,
+  before: integer,
+  after: integer,
+  q: string /* a search string */
 }
 ```
 Returns an array of Labels, sorted by time.
@@ -29,7 +31,19 @@ Returns an array of Labels, sorted by time.
 ```javascript
 {
   id: string,
-  identity: string /* a full identity string or just the 'app' part */
+  identity: string, /* a full identity string or just the 'app' part */
+
+  memberOf: string, /* users only */
+  occupantOf: string, /* users only */
+  hasMember: string, /* rooms only */
+  hasOccupant: string, /* rooms only */
+  role: string     /* only for memberOf/hasMember queries; default: all except 'banned' */
+  time: timestamp, /* for memberOf, occupantOf, hasMember, hasOccupant only */
+
+  created: timestamp,
+  before: integer, /* only queries with time or created */
+  after: integer,
+  q: /* a search string */
 }
 ```
 Returns an array of Rooms or Users. Example: `core.emit('getRooms', {}, handleResponse);`
@@ -37,6 +51,8 @@ Returns an array of Rooms or Users. Example: `core.emit('getRooms', {}, handleRe
 ### getSessions ###
 
 ```javascript```
+{
   id: string
+}
 ```
 Returns an array of session objects.
