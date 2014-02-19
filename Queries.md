@@ -32,4 +32,11 @@ Returns an array of Labels, sorted by time.
   identity: string /* a full identity string or just the 'app' part */
 }
 ```
-Returns an array of Rooms or Users.
+Returns an array of Rooms or Users. Example: `core.emit('getRooms', {}, handleResponse);`
+
+### getSessions ###
+
+```javascript```
+  id: string
+```
+Returns an array of session objects.
