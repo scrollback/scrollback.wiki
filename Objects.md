@@ -20,15 +20,35 @@ Objects in scrollback can be broadly divided into those that represent persisten
 
 Users and rooms are connected through permanent 'member' and temporary 'occupant' relationships, which can be used to query the database. For example, a query can be used to get a list of occupants of a given room. When querying through relationships, additional properties representing the relationship may become available.
 
+#### occupantOf-hasOccupant link
+```javascript
+  since: timestamp, /* date and time of joining or entry */
+```
+#### memberOf-hasMember link
 ```javascript
   since: timestamp, /* date and time of joining or entry */
   role: string(owners|moderators|followers|follow_requested|follow_invited|none|banned)
+  until: timestamp /* optional; role will switch at this time */
+  permanentRole: string /* optional; role to switch to */
 ```
 
 ### Sessions ###
 
-Session objects *belong* to gateway apps, are not sent between apps, and therefore do not have a uniform schema. Nevertheless, they must have an 'id' which will be a string prefixed with the name of the app and ':'. See [[Web session schema]]
+Session objects are created and retrieved by `init` events, and are 
+```javascript
+  id: string /* session id; format is <gateway>:<gateway-specific-identifier> */
+  user: string /* id of the current user */
+  origin: {
+    gateway: string,
+    /* below: gateway-specific information; non exhaustive */
+    client: ip:string /* web, irc gateways */
+    server: fqdn:string /* web, irc gateways */
+    referrer: url:string, /* web gateway, page embedded in */
+    channel: url:string /* irc gateway */
+  }
+```
 
+Gateways often store additional information about each session
 
 ### Labels ###
 
