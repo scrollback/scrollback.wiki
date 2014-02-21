@@ -81,4 +81,4 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
   auth: { app: { /* app-specific identity information */ } },
   origin: { /* session origin object; see Session object for schema */ }
 ```
-An init action is emitted by interactive 'gateway' apps, to signal the creation or update of a user session. Other apps, such as  storage apps, are responsible for adding the other properties.
+An init action is emitted by interactive 'gateway' apps, to signal the creation or update of a user [session](Objects#sessions). Other apps, such as  storage apps, are responsible for adding the other properties.
