@@ -53,9 +53,9 @@ These methods are provided by the interface app, and are the primary means for c
 
 - **join(rid, cb), part(rid, cb)**: Joins or parts a room. Emits join or part actions and loads and caches room info.
 
-- **addConfigForm(rid, element)**: Adds the room configuration HTML into the provided DOM element.
+- **roomConfigForm(rid, cb)**: The callback receives a DOM <form> element
 
-- **addPreferForm(rid, element)**: Inserts the user preferences HTML into the provided DOM element.
+- **userPreferForm(uid, cb)**: The callback receives a DOM <form> element
 
 ## Events
 
