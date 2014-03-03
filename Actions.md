@@ -33,12 +33,13 @@ Depending on the action type, other fields may be present.
 ```javscript
   text:   string,
   mentions: [string],
-  labels: {"id:title": score},
-  editInverse: [ {text: string, labels: {"id:title": score or null} }, ... ]
+  threads: [{id: string, title: string, score: number}],
+  labels: {<string>: number},
+  cookies: [string], /* usernames that have given a cookie to this message */
+  editInverse: [ {text: string, threads: [], labels: {}, cookie: boolean, from: string, time: timestamp } ]
 ```
-Labels are specified using the string 'labelid:title-with-hyphens'. Label scores are numbers.
 
-Edit inverse is an array of "undo" operations that reverses the edits that have been made on this text. Undo objects may have "text" and/or "label" properties. Text is the content it had before the corresponding edit was performed; Labels is a hash of labels that were changed in the edit, and contain the scores corresponding to each label before the edit. If the label was added by the edit, i.e. it did not exist previously, its value in the undo object will be null.
+Edit inverse is an array of "undo" operations that reverses the edits that have been made on this text. Undo objects have the same schema as Edit actions, excluding several fields.
 
 ### Back/Away
 ```javascript
@@ -68,8 +69,12 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
 ```javascript
   ref:    id,
   text:   string,
-  labels: {labelId: score}
+  threads: [{id: string, title: string, score: number}],
+  labels: {<string>: number},
+  cookie: boolean
 ```
+
+Text changes the content of the underlying text object; Threads can be used to add, edit or remove a thread candidate (to delete, set score to null). Labels can be used to add, edit or remove a label (e.g. abusive, hidden, sticky, announcement), and Cookie can be used to give or withdraw a cookie (gamification).
 
 ### Init
 
