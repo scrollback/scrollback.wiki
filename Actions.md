@@ -30,7 +30,7 @@ All actions except `init` and `user` are sent to a room and may be forwarded to 
 Depending on the action type, other fields may be present.
 
 ### Text
-```javscript
+```javascript
   text:   string,
   mentions: [string],
   threads: [{id: string, title: string, score: number}],
