@@ -1,6 +1,5 @@
 Actions represent state transitions; The text action is also an entity that can be modified and queried. All actions have some common fields.
 
-```javascript
 {
   id:   string, // guid
   type: string(text|back|away|join|part|admit|expel|room|user|edit|init),
@@ -11,7 +10,6 @@ Actions represent state transitions; The text action is also an entity that can 
   time: timestamp,
   session: string /* the session id */
 }
-```
 
 ### Action types ###
 
@@ -30,60 +28,56 @@ All actions except `init` and `user` are sent to a room and may be forwarded to 
 Depending on the action type, other fields may be present.
 
 ### Text
-```javscript
+
   text:   string,
   mentions: [string],
   threads: [{id: string, title: string, score: number}],
   labels: {<string>: number},
   cookies: [string], /* usernames that have given a cookie to this message */
   editInverse: [ {text: string, threads: [], labels: {}, cookie: boolean, from: string, time: timestamp } ]
-```
 
 Edit inverse is an array of "undo" operations that reverses the edits that have been made on this text. Undo objects have the same schema as Edit actions, excluding several fields.
 
 ### Back/Away
-```javascript
-  text: string /* optional */
-```
+
+    text: string /* optional */
+
 
 ### Join/Part
-```javascript
-  role: (owners|moderators|followers|follow_requested|none) /* optional */
-  text: string /* optional */
-```
+
+    role: (owners|moderators|followers|follow_requested|none) /* optional */
+    text: string /* optional */
+
 
 ### Admit/Expel
-```javascript
-  ref:  id /* The user being admitted or expelled */
-  role: (owners|moderators|followers|follow_invited|none|banned) /* optional */
-  text: string /* optional */
-  expires: timestamp /* optional; reverse this admit/expel after this timestamp */
-```
+
+    ref:  id /* The user being admitted or expelled */
+    role: (owners|moderators|followers|follow_invited|none|banned) /* optional */
+    text: string /* optional */
+    expires: timestamp /* optional; reverse this admit/expel after this timestamp */
 
 ### Room/User
-```javascript
-  old: Room/User /* the old room or user, loaded by entity-loader; The 'room' or 'user' property will contain new data. */
-```
+
+    old: Room/User /* the old room or user, loaded by entity-loader; The 'room' or 'user' property will contain new data. */
+
 
 ### Edit
-```javascript
-  ref:    id,
-  text:   string,
-  threads: [{id: string, title: string, score: number}],
-  labels: {<string>: number},
-  cookie: boolean
-```
+
+    ref:    id,
+    text:   string,
+    threads: [{id: string, title: string, score: number}],
+    labels: {<string>: number},
+    cookie: bool
 
 Text changes the content of the underlying text object; Threads can be used to add, edit or remove a thread candidate (to delete, set score to null). Labels can be used to add, edit or remove a label (e.g. abusive, hidden, sticky, announcement), and Cookie can be used to give or withdraw a cookie (gamification).
 
 ### Init
 
-```javascript
-  suggestedNick: string, /* a suggested nickname for this user */
-  old: User, /* the guest user; 'user' will be populated with the logged in user's info */
-  occupantof: [Room],
-  memberof: [Room],
-  auth: { app: { /* app-specific identity information */ } },
-  origin: { /* session origin object; see Session object for schema */ }
-```
+    suggestedNick: string, /* a suggested nickname for this user */
+    old: User, /* the guest user; 'user' will be populated with the logged in user's info */
+    occupantof: [Room],
+    memberof: [Room],
+    auth: { app: { /* app-specific identity information */ } },
+    origin: { /* session origin object; see Session object for schema */ }
+
 An init action is emitted by interactive 'gateway' apps, to signal the creation or update of a user [session](Objects#sessions). Other apps, such as  storage apps, are responsible for adding the other properties.
