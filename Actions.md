@@ -1,15 +1,15 @@
 Actions represent state transitions; The text action is also an entity that can be modified and queried. All actions have some common fields.
 
-{
-  id:   string, // guid
-  type: string(text|back|away|join|part|admit|expel|room|user|edit|init),
-  from: id,
-  to:   id, /* always "me" for user and init actions */
-  user: User,
-  room: Room, /* not defined for user and init actions */
-  time: timestamp,
-  session: string /* the session id */
-}
+    {
+    id:   string, // guid
+    type: string(text|back|away|join|part|admit|expel|room|user|edit|init),
+    from: id,
+    to:   id, /* always "me" for user and init actions */
+    user: User,
+    room: Room, /* not defined for user and init actions */
+    time: timestamp,
+    session: string /* the session id */
+    }
 
 ### Action types ###
 
@@ -29,12 +29,12 @@ Depending on the action type, other fields may be present.
 
 ### Text
 
-  text:   string,
-  mentions: [string],
-  threads: [{id: string, title: string, score: number}],
-  labels: {<string>: number},
-  cookies: [string], /* usernames that have given a cookie to this message */
-  editInverse: [ {text: string, threads: [], labels: {}, cookie: boolean, from: string, time: timestamp } ]
+    text:   string,
+    mentions: [string],
+    threads: [{id: string, title: string, score: number}],
+    labels: {<string>: number},
+    cookies: [string], /* usernames that have given a cookie to this message */
+    editInverse: [ {text: string, threads: [], labels: {}, cookie: boolean, from: string, time: timestamp } ]
 
 Edit inverse is an array of "undo" operations that reverses the edits that have been made on this text. Undo objects have the same schema as Edit actions, excluding several fields.
 
