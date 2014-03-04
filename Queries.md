@@ -1,4 +1,15 @@
-All fields are optional in query objects (although you have to provide at least one).
+Common fields in all queries include:
+
+```javascript
+{
+  id: string /* a unique query ID */
+  type: (getTexts|getThreads|getSessions|getRooms|getUsers)
+  session: string /* the session ID */
+  user: User /* loaded by the entity loader */
+}
+```
+
+Other than that, specific query may have one of these properties:
 
 ### getTexts ###
 
@@ -13,7 +24,7 @@ All fields are optional in query objects (although you have to provide at least 
 ```
 Returns an array of Text Messages, sorted by time. If neither since nor until are provided, the most recent messages are returned.
 
-### getLabels ###
+### getThreads ###
 
 ```javascript
 {
@@ -24,13 +35,13 @@ Returns an array of Text Messages, sorted by time. If neither since nor until ar
   q: string /* a search string */
 }
 ```
-Returns an array of Labels, sorted by time.
+Returns an array of Threads, sorted by time.
 
 ### getRooms/getUsers ###
 
 ```javascript
 {
-  id: string,
+  ref: string,
   identity: string, /* a full identity string or just the 'app' part */
 
   memberOf: string, /* users only */
@@ -52,7 +63,7 @@ Returns an array of Rooms or Users. Example: `core.emit('getRooms', {}, handleRe
 
 ```javascript```
 {
-  id: string
+  ref: string
 }
 ```
 Returns an array of session objects.
