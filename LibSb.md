@@ -53,6 +53,8 @@ These methods are provided by the interface app, and are the primary means for c
 
 - **join(rid, cb), part(rid, cb)**: Joins or parts a room. Emits join or part actions and loads and caches room info.
 
+- **say(rid, text, cb)**: Sends a text to a room.
+
 - **roomConfigForm(rid, cb)**: The callback receives a DOM &lt;form> element
 
 - **userPreferForm(uid, cb)**: The callback receives a DOM &lt;form> element
