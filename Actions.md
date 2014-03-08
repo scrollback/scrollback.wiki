@@ -7,7 +7,8 @@ Before reaching the “Entity Loader” app:
   type: string(text|back|away|join|part|admit|expel|room|user|edit|init),
   to:   id, /* always "me" for user and init actions */
   time: timestamp,
-  session: string /* the session id */
+  session: string, /* the session id */
+  resource: string /* the resource (gateway specific identifier) */
 }
 ```
 
@@ -21,7 +22,8 @@ After “Entity Loader”:
   user: User,
   room: Room, /* not defined for user and init actions */
   time: timestamp,
-  session: string /* the session id */
+  session: string, /* the session id */
+  resource: string, /* the resource (gateway specific identifier) */
   origin: { gateway: string, /* gateway-specific properties */ }
 }
 ```
