@@ -2,9 +2,10 @@ Common fields in all queries include:
 
 ```javascript
 {
-  id: string /* a unique query ID */
-  type: (getTexts|getThreads|getSessions|getRooms|getUsers)
-  session: string /* the session ID */
+  id: string, /* a unique query ID */
+  type: (getTexts|getThreads|getSessions|getRooms|getUsers),
+  session: string, /* the session ID */
+  resource: string, /* the resource (gateway specific identifier) */
   user: User /* loaded by the entity loader */
 }
 ```
