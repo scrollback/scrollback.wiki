@@ -42,13 +42,11 @@ Session objects are created and retrieved by `init` events, and are
     gateway: string,
     /* below: gateway-specific information; non exhaustive */
     client: ip:string /* web, irc gateways */
-    server: fqdn:string /* web, irc gateways */
-    referrer: url:string, /* web gateway, page embedded in */
-    channel: url:string /* irc gateway */
+    server: fqdn:string /* web, irc */
   }
 ```
 
-Gateways often store additional information about each session
+Gateway apps often store additional information about each session in their own memory.
 
 ### Labels ###
 
