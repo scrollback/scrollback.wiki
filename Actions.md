@@ -1,5 +1,17 @@
 Actions represent state transitions; The text action is also an entity that can be modified and queried. All actions have some common fields.
 
+Before reaching the “Entity Loader” app:
+```javascript
+{
+  id:   string, // guid
+  type: string(text|back|away|join|part|admit|expel|room|user|edit|init),
+  to:   id, /* always "me" for user and init actions */
+  time: timestamp,
+  session: string /* the session id */
+}
+```
+
+After “Entity Loader”:
 ```javascript
 {
   id:   string, // guid
@@ -10,6 +22,7 @@ Actions represent state transitions; The text action is also an entity that can 
   room: Room, /* not defined for user and init actions */
   time: timestamp,
   session: string /* the session id */
+  origin: { gateway: string, /* gateway-specific properties */ }
 }
 ```
 
