@@ -48,7 +48,7 @@ Session objects are created and retrieved by `init` events, and are
 
 Gateway apps often store additional information about each session in their own memory.
 
-### Labels ###
+### Threads ###
 
 The title will be part of URLs and will be transformed into headings, etc.
 
