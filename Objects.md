@@ -32,6 +32,11 @@ Users and rooms are connected through permanent 'member' and temporary 'occupant
   permanentRole: string /* optional; role to switch to */
 ```
 
+### Texts ###
+
+See the [Text Action](Actions#text)
+
+
 ### Sessions ###
 
 Session objects are created and retrieved by `init` events, and are 
