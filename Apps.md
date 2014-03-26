@@ -11,7 +11,7 @@ Guards against denial-of-service attacks
 Ensures that requests are well-formed and guards against code injection attacks.
 - Listens to: all messages and queries
 - Injects: any missing property
-- Throws: ERR_BAD_MESSAGE, ERR_BAD_QUERY
+- Throws: ERR_BAD_ACTION, ERR_BAD_QUERY
 
 ### entity-loader
 Loads the user and room entities for messages
