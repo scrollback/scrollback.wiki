@@ -27,9 +27,16 @@ Ensures that the message sender has the appropriate permissions to take the spec
 ### browserid-auth ###
 Handles the server side validation for user authentication using Mozilla Persona.
 - Listens to: init
-- Emits: users queries
+- Emits: getUsers
 - Injects: user
-- Throws: ERR_BAD_CREDENTIALS, ERR_NEW_USER
+- Throws: ERR_BAD_CREDENTIALS
+
+### facebook-auth ###
+Handles server-side validation for facebook authentication.
+- Listens to: init
+- Emits: getUsers
+- Injects: user
+- Throws: ERR_BAD_CREDENTIALS
 
 ### anti-abuse ###
 Uses heuristics to determine if a message might be abusive.
