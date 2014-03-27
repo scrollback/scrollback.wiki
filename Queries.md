@@ -21,6 +21,7 @@ Other than that, specific query may have one of these properties:
   time: timestamp,
   before: integer,
   after: integer,
+  q: string
 }
 ```
 Returns an array of Text Messages, sorted by time. If neither since nor until are provided, the most recent messages are returned.
