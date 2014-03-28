@@ -6,7 +6,7 @@ Common fields in all queries include:
   type: (getTexts|getThreads|getSessions|getRooms|getUsers),
   session: string, /* the session ID */
   resource: string, /* the resource (gateway specific identifier) */
-  user: User /* loaded by the entity loader */
+  user: User /* loaded by the entity loader; if room is also loaded, should have role properties. */
   room: Room /* optional; loaded if a to property exists */
 }
 ```
