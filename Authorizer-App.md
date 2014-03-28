@@ -1,6 +1,6 @@
 These are the rules that are enforced in the authorizer app.
 
-### join/parts ###
+### join/part ###
 	owner -> *
 		allowed
 	
@@ -57,6 +57,6 @@ Modification: if until is specified, then add a property fallbackRole = victim.r
 
 Default Room Permissions
 ------------------------
-writeLevel: 0 (none)
-readLevel: -1 (gagged)
-openFollow: true
+- writeLevel: 0 (none)
+- readLevel: -1 (gagged)
+- openFollow: true
