@@ -48,7 +48,7 @@ Using an external Java process, it detects conversations and labels messages acc
 - Listens to: text
 - Injects: labels
 
-### http ###
+### [http](HTTP App) ###
 Handles the websockets endpoint and http requests, maintains sessions, sends outgoing messages.
 - Listens to: all messages
 - Emits: all messages and queries, custom http/config query.
