@@ -8,3 +8,5 @@ Scrollback is structured as a collection of loosely coupled "apps" that communic
 
 ### [[LibSb]] ###
 LibSb is the client-side js library.
+
+### [[URL Scheme]] ###
