@@ -1,3 +1,7 @@
+The HTTP App responds to HTTP Reqests and gateways with the Web client through Websockets.
+
+### HTTP Endpoints ###
+
 - /:roomid
    - Redirects to /:roomid?p=:lastpagetime
 
