@@ -7,6 +7,7 @@ Common fields in all queries include:
   session: string, /* the session ID */
   resource: string, /* the resource (gateway specific identifier) */
   user: User /* loaded by the entity loader */
+  room: Room /* optional; loaded if a to property exists */
 }
 ```
 
@@ -30,7 +31,7 @@ Returns an array of Text Messages, sorted by time. If neither since nor until ar
 
 ```javascript
 {
-  room: id,
+  to: id,
   time: timestamp,
   before: integer,
   after: integer,
