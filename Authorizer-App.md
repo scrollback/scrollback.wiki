@@ -1,6 +1,6 @@
 These are the rules that are enforced in the authorizer app.
 
-join/parts:
+### join/parts ###
 	owner -> *
 		allowed
 	
@@ -15,7 +15,7 @@ join/parts:
 		allowed if user.invitedRole = role
 
 
-admit/expel
+### admit/expel ###
 	* -> :role
 		if user is a moderator, any role except owner and moderator
 		if user is an owner, all roles are allowed
@@ -27,31 +27,30 @@ admit/expel
 
 		in all other cases, deny.
 
-
 Modification: if until is specified, then add a property fallbackRole = victim.role;
 
-away/back
+### away/back ###
 	allow if levelWeights[room.params.readLevel] <= levelWeights[user.role]
 	else deny
 
-text
+### text ###
 	allow if levelWeights[room.params.writeLevel] <= levelWeights[user.role]
 	else deny
 
-edit
+### edit ###
 	allow if user.role is moderator or owner
 	allow if user is registered AND old.from = old.editInverse[:last].from = from
 	
-room
+### room ###
 	allow if user.role is owner OR old is null
 
-user
+### user ###
 	allow if old is null or old.id is from
 
-getTexts, getThreads
+### getTexts, getThreads ###
 	allow if room..readLevel <= user.role, deny otherwise
 
-init, getRooms, getUsers, getSessions
+### init, getRooms, getUsers, getSessions ###
 	no authorization rules.
 
 
