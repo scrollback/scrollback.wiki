@@ -70,7 +70,8 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
 
 ### Admit/Expel
 ```javascript
-  ref:  id /* The user being admitted or expelled */
+  ref:  id, /* The id of the user being admitted or expelled */
+  victim: User, /* the user object referred by ref. */
   role: (owner|moderator|follower|none|gagged|banned) /* optional */
   invitedRole: (follower|moderator|owner) /* only for admit */
   text: string /* optional */
