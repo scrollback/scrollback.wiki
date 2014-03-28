@@ -62,7 +62,7 @@ The title will be part of URLs and will be transformed into headings, etc.
 ```javascript
 {
   id: string,
-  room: string,
+  to: string,
   title: string,
   startTime: timestamp,
   endTime: timestamp
