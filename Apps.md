@@ -19,7 +19,7 @@ Loads the user and room entities for messages
 - Emits: users, rooms queries
 - Injects: user, room
 
-### authorizer ###
+### [authorizer](Authorizer App) ###
 Ensures that the message sender has the appropriate permissions to take the specific action.
 - Listens to: all messages, queries
 - Throws: ERR_NOT_ALLOWED
