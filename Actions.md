@@ -19,7 +19,7 @@ After “Entity Loader”:
   type: string(text|back|away|join|part|admit|expel|room|user|edit|init),
   from: id,
   to:   id, /* always "me" for user and init actions */
-  user: User,
+  user: User, /* if room is also loaded, should have role properties. */
   room: Room, /* not defined for user and init actions */
   time: timestamp,
   session: string, /* the session id */
