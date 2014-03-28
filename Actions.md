@@ -63,15 +63,16 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
 
 ### Join/Part
 ```javascript
-  role: (owner|moderator|follower|none) /* optional */
-  requestedRole: (follower) /* optional */
+  role: (owner|moderator|follower|none) /* optional; only part can specify owner/moderator */
+  requestedRole: (follower) /* optional, only for join */
   text: string /* optional */
 ```
 
 ### Admit/Expel
 ```javascript
   ref:  id /* The user being admitted or expelled */
-  role: (owners|moderators|followers|follow_invited|none|gagged|banned) /* optional */
+  role: (owner|moderator|follower|none|gagged|banned) /* optional */
+  invitedRole: (follower|moderator|owner) /* only for admit */
   text: string /* optional */
   expires: timestamp /* optional; reverse this admit/expel after this timestamp */
 ```
