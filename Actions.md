@@ -75,7 +75,7 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
   role: (owner|moderator|follower|none|gagged|banned) /* optional */
   invitedRole: (follower|moderator|owner) /* only for admit */
   text: string /* optional */
-  expires: timestamp /* optional; reverse this admit/expel after this timestamp */
+  roleUntil: timestamp /* optional; reverse this admit/expel after this timestamp */
 ```
 
 ### Room/User
