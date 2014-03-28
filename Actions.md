@@ -54,7 +54,7 @@ Depending on the action type, other fields may be present.
   editInverse: [ {text: string, threads: [], labels: {}, cookie: boolean, from: string, time: timestamp } ]
 ```
 
-Edit inverse is an array of "undo" operations that reverses the edits that have been made on this text. Undo objects have the same schema as Edit actions, excluding several fields.
+Edit inverse is an array of "undo" operations that reverses the edits that have been made on this text. Undo objects have the same schema as Edit actions, excluding several fields. The latest edit will be the last element of the array.
 
 ### Back/Away
 ```javascript
