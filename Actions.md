@@ -63,7 +63,8 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
 
 ### Join/Part
 ```javascript
-  role: (owners|moderators|followers|follow_requested|none) /* optional */
+  role: (owner|moderator|follower|none) /* optional */
+  requestedRole: (follower) /* optional */
   text: string /* optional */
 ```
 
