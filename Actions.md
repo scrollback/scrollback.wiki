@@ -85,6 +85,7 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
 ### Edit
 ```javascript
   ref:    id,
+  old:    Text /* the original text, loaded by entity loader. */
   text:   string,
   threads: [{id: string, title: string, score: number}],
   labels: {<string>: number},
