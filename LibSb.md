@@ -63,6 +63,7 @@ These methods are provided by the interface app, and are the primary means for c
 
 All queries on the server side are available on the client as well; all actions are replaced with -up and -dn variants. See [[Events]] for details. In addition, the following events are used in client-side code.
 
+- **ready**: All libsb scripts have initialized.
 - **connected**: Emitted by socket after connection is established
 - **disconnected**: Emitted by socket on intentional or accidental disconnection.
 - **auth-menu**: Emitted by interface to request all apps providing login to advertize this capability.
