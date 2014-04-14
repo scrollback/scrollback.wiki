@@ -28,10 +28,10 @@ Users and rooms are connected through permanent 'member' and temporary 'occupant
 ```javascript
   role: string(owner|moderator|follower|visitor|none|gagged|banned),
   roleSince: timestamp, /* date and time of joining or entry */
-  roleUntil: timestamp, /* optional; role will switch at this time */
-  fallbackRole: string, /* optional; role to switch to */
-  requestedRole: string,
-  invitedRole: string
+  transitionType: (request|invite)
+  by: string, /* name of the user who sent the invite or ban. set to none for request*/
+  transitionMessage: string, /* some text as part of the role transition */
+  transitionAt: timestamp, /* when the transition happens */
 ```
 
 ### Texts ###
