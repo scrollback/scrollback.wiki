@@ -26,7 +26,7 @@ Users and rooms are connected through permanent 'member' and temporary 'occupant
 ```
 #### memberOf-hasMember link
 ```javascript
-  role: string(owners|moderators|followers|follow_requested|follow_invited|none|gagged|banned),
+  role: string(owner|moderator|follower|visitor|none|gagged|banned),
   roleSince: timestamp, /* date and time of joining or entry */
   roleUntil: timestamp, /* optional; role will switch at this time */
   fallbackRole: string, /* optional; role to switch to */
