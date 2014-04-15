@@ -53,7 +53,7 @@ Handles the websockets endpoint and http requests, maintains sessions, sends out
 - Listens to: all messages
 - Emits: all messages and queries, custom http/config query.
 
-### irc ###
+### [irc](IRC App) ###
 Handles the connections to IRC servers, sends outgoing messages.
 - Listens to: all messages
 - Emits: most messages; rooms query (on init)
