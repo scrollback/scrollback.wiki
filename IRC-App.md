@@ -1,0 +1,17 @@
+IRC app consist of 2 different processes (client and server) which communicate through TCP sockets. 
+##IRC##
+Communicate to IRCClient through Object exchanging.
+
+##IRCClient##
+Listen to request from IRC.
+Provide following functions
+- connectBot(room, options, callback)
+- partBot(roomId)
+- partUser(roomId, nick)
+- connectUser(roomId, nick, options, callback)
+- say(message)
+- rename(roomId, oldNick, newNick) : rename old nick to new Nick on all IRC servers.
+- newNick(roomId, nick, sbNick) : if suggested nick is changed to sbNick.
+- getCurrentState(callback)
+- getBotNick(roomId, callback)  
+
