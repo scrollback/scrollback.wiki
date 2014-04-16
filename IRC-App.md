@@ -14,6 +14,7 @@ Provide following functions
 - newNick(roomId, nick, sbNick) : if suggested nick is changed to sbNick.
 - getCurrentState(callback)
 - getBotNick(roomId, callback)  
+
 To call any function remotely client have to pass an object of following type:
 
 ### Request Object ###
