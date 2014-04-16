@@ -14,4 +14,33 @@ Provide following functions
 - newNick(roomId, nick, sbNick) : if suggested nick is changed to sbNick.
 - getCurrentState(callback)
 - getBotNick(roomId, callback)  
+To call any function remotely client have to pass an object of following type:
 
+### Request Object ###
+```javascript
+ {
+       uid:{string},//a unique ID to match reply.
+       type: {function name},
+       /*
+        function parameters with same parameters name(important)
+        */
+  }
+```
+### Response Object ###
+```javascript
+{
+    type: 'callback'//if reply of request,
+    uid: {string},//uid of reply 
+    data: {object}//specific reply of request as an object.   
+}
+```
+### Messages ###
+IRC activity is reflected by sending Objects of different types: 
+```javascript
+{
+     type: {back | away | message | ircError}
+     /*
+     parameters based on type of message.
+     */
+}
+```
