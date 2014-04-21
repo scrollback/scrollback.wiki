@@ -11,14 +11,14 @@ Provide following functions
 - connectUser(roomId, nick, options, callback)
 - say(message)
 
-Message Object: 
-```javascript 
-{
-    from: {string},
-    to: {string},
-    text: {string}
-}
-```
+     Message Object: 
+     ```javascript 
+    {
+        from: {string},
+        to: {string},
+        text: {string}
+    }
+    ```
 - rename(roomId, oldNick, newNick) : rename old nick to new Nick on all IRC servers.
 - newNick(roomId, nick, sbNick) : if suggested nick is changed to sbNick.
 - getCurrentState(callback)
