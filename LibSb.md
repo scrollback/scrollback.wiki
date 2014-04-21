@@ -84,3 +84,19 @@ Events emitted when the properties of libsb (user, rooms, occupantOf, memberOf) 
 - **occupantof-update**
 - **memberof-update**
 
+UI Events
+- **navigate**: Emitted by the user interface. The payload has the following properties:
+```javascript
+{
+	room: 'roomid',
+	mode: (normal|search|conf|prefs|home),
+	tab: (info|people|threads|local|global|<conf/pref tabs>),
+	thread: 'selected_thread',
+	query; 'search_query',
+	text: 'selected text id',
+	time: 'current scroll time'
+	source: 'user interface component where the event originated'
+
+	old: {previous state object},
+}
+```
