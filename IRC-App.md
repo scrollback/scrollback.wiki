@@ -26,7 +26,7 @@ Provide following functions
       State Object: 
       ```javascript
       {  
-         rooms: {array},//rooms array
+         rooms: [array],//rooms array
          servChanProp: {object},//users and room
          servNick: {object}//map of servNick ---> sbNick
       }
