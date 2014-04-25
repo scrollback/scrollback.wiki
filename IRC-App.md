@@ -57,7 +57,7 @@ To call any function remotely client have to pass an object of following type:
 IRC activity is reflected by sending Objects of different types: 
 ```javascript
 {
-     type: {back | away | message | ircError}
+     type: {back | away | message | ircError | init}
      /*
      parameters based on type of message.
      */
