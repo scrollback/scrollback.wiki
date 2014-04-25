@@ -13,16 +13,25 @@ Provide following functions
 
      Message Object: 
      ```javascript 
-    {
-        from: {string},
-        to: {string},
-        text: {string}
-    }
-    ```
+     {
+         from: {string},
+         to: {string},
+         text: {string}
+     }
+     ```
 - rename(roomId, oldNick, newNick) : rename old nick to new Nick on all IRC servers.
 - newNick(roomId, nick, sbNick) : if suggested nick is changed to sbNick.
-- getCurrentState(callback)
-- getBotNick(roomId, callback)  
+- getCurrentState(callback) : return with current state of server
+      
+      State Object: 
+      ```javascript
+      {  
+         rooms: {array},//rooms array
+         servChanProp: {object},//users and room
+         servNick: {object}//map of servNick ---> sbNick
+      }
+      ``` 
+- getBotNick(roomId, callback) : returns bot nick as an object i.e data.nick  
 
 To call any function remotely client have to pass an object of following type:
 
