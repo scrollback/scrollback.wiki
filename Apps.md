@@ -56,7 +56,7 @@ Handles the websockets endpoint and http requests, maintains sessions, sends out
 ### [irc](IRC App) ###
 Handles the connections to IRC servers, sends outgoing messages.
 - Listens to: all messages
-- Emits: most messages; rooms query (on init)
+- Emits: most messages; rooms query (on init),room event
 
 ### email ###
 Sends out daily digests, welcome emails and "you've been mentioned" emails.
