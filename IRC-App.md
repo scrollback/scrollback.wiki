@@ -1,7 +1,19 @@
 IRC app consist of 2 different processes (client and server) which communicate through TCP sockets. 
 ##IRC##
 Communicate to IRCClient through Object exchanging.
-
+Room Object structure for IRC
+```javascript
+{
+    params: { 
+             irc: {
+                   server: {string},
+                   channel: {string},
+                   enabled: {boolean},
+                   pending: {boolean}//room verification is pending
+              }
+    }
+}
+```
 ##IRCClient##
 Listen to request from IRC.
 Provide following functions
