@@ -2,7 +2,7 @@ IRC app consist of 2 different processes (client and server) which communicate t
 ##IRC##
 Communicate to IRCClient through Object exchanging.
 
-Room Object structure for IRC
+IRC params object structure:
 ```javascript
 {
     params: { 
