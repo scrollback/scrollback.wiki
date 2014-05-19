@@ -1,6 +1,6 @@
 ### Step one: Go to your room’s page on Scrollback, click the Embed button and copy the script
 
- ![Copy Code](http://i.imgur.com/0tkidKe.png)
+ ![Copy Code](http://i.imgur.com/UjsLAE4.png)
 
 ### Step two: Open your website’s HTML and paste the code before the </head> closing tag
 
