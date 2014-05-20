@@ -72,7 +72,7 @@ All queries on the server side are available on the client as well; all actions 
 
 LibSb consumers can listen to these and use the events to trigger navigation.
 - **config-show**: Emitted by the interface when addConfigForm is called.
-- **prefer-show**: Emitted by the interface when addOreferForm is called.
+- **prefer-show**: Emitted by the interface when addPreferForm is called.
 - **config-submit**: Emitted by the interface, when a room configuration form was submitted.
 - **config-cancel**: Emitted by the interface, when a room configuration form was cancelled.
 - **prefer-submit**: Emitted by the interface, when a user preferences form was submitted.
