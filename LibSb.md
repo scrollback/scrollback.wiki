@@ -92,7 +92,7 @@ UI Events
 	mode: (normal|search|conf|prefs|home),
 	tab: (info|people|threads|local|global|<conf/pref tabs>),
 	thread: 'selected_thread',
-	query; 'search_query',
+	query: 'search_query',
 	text: 'selected text id',
 	time: 'current scroll time'
 	source: 'user interface component where the event originated'
