@@ -32,7 +32,7 @@ Provide following functions
          text: {string}
      }
      ```
-- rename(roomId, oldNick, newNick) : rename old nick to new Nick on all IRC servers.
+- rename(oldNick, newNick) : rename old nick to new Nick on all IRC servers.
 - newNick(roomId, nick, sbNick) : if suggested nick is changed to sbNick.
 - getCurrentState(callback) : return with current state of server
       
