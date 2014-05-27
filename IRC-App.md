@@ -45,6 +45,8 @@ Provide following functions
       }
       ``` 
 - getBotNick(roomId, callback) : returns bot nick as an object i.e data.nick  
+- isUserConnected(sbNick, callback) : returns true or false
+- disconnectUser(sbNick) : disconnect user from all servers.
 
 To call any function remotely client have to pass an object of following type:
 
