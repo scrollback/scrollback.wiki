@@ -4,23 +4,23 @@ This is a non-exhaustive list; more apps are constantly being added. This list i
 
 ### anti-flood ###
 Guards against denial-of-service attacks
-- Listens to: all messages and queries
+- Listens to: all actions and queries
 - Throws: ERR_FLOOD
 
 ### validator ###
 Ensures that requests are well-formed and guards against code injection attacks.
-- Listens to: all messages and queries
+- Listens to: all actions and queries
 - Injects: any missing property
 - Throws: ERR_BAD_ACTION, ERR_BAD_QUERY
 
 ### entity-loader
-Loads the user and room entities for messages
-- Listens to: all messages
+Loads the user and room entities for actions
+- Listens to: all actions
 - Emits: users, rooms queries
 - Injects: user, room
 
 ### [authorizer](Authorizer App) ###
-Ensures that the message sender has the appropriate permissions to take the specific action.
+Ensures that the action sender has the appropriate permissions to take the specific action.
 - Listens to: all messages, queries
 - Throws: ERR_NOT_ALLOWED
 
