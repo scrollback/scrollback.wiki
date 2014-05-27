@@ -44,9 +44,9 @@ Uses heuristics to determine if a message might be abusive.
 - Throws: ERR_ABUSE
 
 ### threader ###
-Using an external Java process, it detects conversations and labels messages accordingly.
+Using an external Java process, it detects conversations and threads messages accordingly.
 - Listens to: text
-- Injects: labels
+- Injects: threads
 
 ### [http](HTTP App) ###
 Handles the websockets endpoint and http requests, maintains sessions, sends outgoing messages.
