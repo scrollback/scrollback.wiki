@@ -51,6 +51,7 @@ Returns an array of Threads, sorted by time.
   occupantOf: string, /* users only */
   hasMember: string, /* rooms only */
   hasOccupant: string, /* rooms only */
+  timezone: {gte: number, lte: number} /*users only*/
   role: string     /* only for memberOf/hasMember queries; default: all except 'banned' */
   time: timestamp, /* for memberOf, occupantOf, hasMember, hasOccupant only */
 
