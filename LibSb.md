@@ -71,7 +71,8 @@ All queries on the server side are available on the client as well; all actions 
 - **text-menu**: Emitted by interface; call for text-specific actions.
 
 LibSb consumers can listen to these and use the events to trigger navigation.
-- **config-show**: Emitted by the interface when addConfigForm is called.
+- **config-show**: Emitted by the UI to display the room configuration. The payload is a tabs object. Each app adds it's room level settings to the payload. 
+
 - **prefer-show**: Emitted by the interface when addPreferForm is called.
 - **config-submit**: Emitted by the interface, when a room configuration form was submitted.
 - **config-cancel**: Emitted by the interface, when a room configuration form was cancelled.
