@@ -81,7 +81,7 @@ tabs.irc = {
     prio: 100 // the app settings are displayed in the decreasing order of priority.  
 }
 ```
-- **prefer-show**: Emitted by the interface when addPreferForm is called.
+- **pref-show**: Similar to the **config-show** event above, the pref-show event is emitted by the UI in order to fetch the user level settings from the listener client apps. It has a payload structure similar to **config-show**. 
 - **config-submit**: Emitted by the interface, when a room configuration form was submitted.
 - **config-cancel**: Emitted by the interface, when a room configuration form was cancelled.
 - **prefer-submit**: Emitted by the interface, when a user preferences form was submitted.
