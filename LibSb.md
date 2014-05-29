@@ -71,8 +71,16 @@ All queries on the server side are available on the client as well; all actions 
 - **text-menu**: Emitted by interface; call for text-specific actions.
 
 LibSb consumers can listen to these and use the events to trigger navigation.
-- **config-show**: Emitted by the UI to display the room configuration. The payload is a tabs object. Each app adds it's room level settings to the payload. 
+- **config-show**: Emitted by the UI to display the room configuration. The payload is a tabs object. Each app adds it's room level settings to the payload as ah new tab. 
 
+The app-wise payload has the structure as demonstated by the sample irc client app below: 
+```javascript
+{
+    html: div, // div contains the jQuery elements provided by the client app to be added to the settings DOM.
+    text: "IRC Settings", 
+    prio: 100 // the app settings are displayed in the decreasing order of priority.  
+}
+```
 - **prefer-show**: Emitted by the interface when addPreferForm is called.
 - **config-submit**: Emitted by the interface, when a room configuration form was submitted.
 - **config-cancel**: Emitted by the interface, when a room configuration form was cancelled.
