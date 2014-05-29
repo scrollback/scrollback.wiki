@@ -82,10 +82,12 @@ tabs.irc = {
 }
 ```
 - **pref-show**: Similar to the config-show event above, the pref-show event is emitted by the UI in order to fetch the user level settings from the listener client apps. It has a payload structure similar to config-show. 
-- **config-submit**: Emitted by the interface, when a room configuration form was submitted.
+
+- **config-save**: Emitted by the UI, when a room configuration form was saved.
 - **config-cancel**: Emitted by the interface, when a room configuration form was cancelled.
-- **prefer-submit**: Emitted by the interface, when a user preferences form was submitted.
-- **prefer-cancel**: Emitted by the interface, when a user preferences form was cancelled.
+
+- **pref-save**: Emitted by the UI, when a user preferences form was saved.
+- **pref-cancel**: Emitted by the interface, when a user preferences form was cancelled
 
 Events emitted when the properties of libsb (user, rooms, occupantOf, memberOf) are updated.
 - **user-update**
