@@ -62,7 +62,7 @@ Handles the connections to IRC servers, sends outgoing messages.
 Sends out daily digests, welcome emails and "you've been mentioned" emails.
 - Listens to: text, back, away messages
 
-### [twitter](twitter App) ###
+### [twitter](Twitter App) ###
 Watches topics on twitter and emits messages when an interesting tweet happens.
 - Listens to: all messages
 - Emits: text messages; rooms query (on init)
