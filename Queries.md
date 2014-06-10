@@ -44,7 +44,7 @@ Returns an array of Threads, sorted by time.
 
 ```javascript
 {
-  ref: string,
+  ref: string,//'me' for current active user
   identity: string, /* a full identity string or just the 'app' part */
 
   memberOf: string, /* users only */
@@ -63,11 +63,3 @@ Returns an array of Threads, sorted by time.
 ```
 Returns an array of Rooms or Users. Example: `core.emit('getRooms', {}, handleResponse);`
 
-### getSessions ###
-
-```javascript```
-{
-  ref: string
-}
-```
-Returns an array of session objects.
