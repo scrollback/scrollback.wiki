@@ -4,7 +4,7 @@ LibSb is a chaining Event Emitter with some additional methods to trigger intern
 
 ### Client-only ###
 
-- **cache**: Stores information about the current user, their memberships and presence, and the rooms, texts and labels they have seen. Acts as the "storage" app on the client side. Uses LocalStorage.
+- **localStorage**: Stores information about the current user, their memberships and presence, and the rooms, texts and labels they have seen. Acts as the "storage" app on the client side. Uses LocalStorage.
 
 - **socket**: Establishes and maintains socket connections with the server, takes care of transparently routing actions to the server and triggering callbacks with returned data. Uses sockjs.
 
@@ -36,10 +36,6 @@ These methods are provided by the interface app, and are the primary means for c
 - **disconnect()**: Disconnects.
 
 - **getTexts(query, cb)**: Encapsulates a getTexts [[query|Queries]]. May be served by the cache. Query specifies a time and the number of messages before and after; if the time is null, the current time will be used.
-
-- **watch(query, wid, cb)**: Sets up a ‘watch’ and returns its id (wid). **Query** is identical to the one in getTexts. Optionally, an existing watch id can be passed as an argument to instruct that it should be reused (the old watch will be cancelled). The **callback** will be triggered multiple times (unlike getTexts), as more data becomes available; the first call will be happen immediately with what’s available in the cache. If watching the current time, callback will be triggered repeatedly when texts are received until unwatch() is called.
-
-- **unwatch(wid)** Cancels a watch (stops the callback from being triggered).
 
 - **getLabels(query, cb)**: Query specifies a time and number of labels before and after, or a search string ‘q’. Returns labels matching the criteria.
 
