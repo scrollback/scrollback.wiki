@@ -8,7 +8,7 @@ Objects in scrollback can be broadly divided into those that represent persisten
   description:    string,
   type:    string(user|room),
   picture: url:string,
-  createdOn: timestamp,
+  createTime: timestamp,
   identities: [string], /* alternate 'ids' for lookup */
   sessions: [string],   /* active session ids */
   params: {
@@ -32,8 +32,8 @@ Users and rooms are connected through permanent 'member' and temporary 'occupant
   transitionType: (request|invite|timeout)
   transitionRole: (moderator|follower|owner|gagged|banned|none)
   transitionBy: string, /* name of the user who sent the invite or ban. set to none for request*/
-  transitionMessage: string, /* some text as part of the role transition */
-  transitionAt: timestamp, /* when the transition happens */
+  transitionText: string, /* some text as part of the role transition */
+  transitionTime: timestamp, /* when the transition happens */
 ```
 
 ### Texts ###
