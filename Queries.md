@@ -55,7 +55,7 @@ Returns an array of Threads, sorted by time.
   role: string     /* only for memberOf/hasMember queries; default: all except 'banned' */
   time: timestamp, /* for memberOf, occupantOf, hasMember, hasOccupant only */
 
-  created: timestamp,
+  createTime: timestamp,
   before: integer, /* only queries with time or created */
   after: integer,
   q: /* a search string */
