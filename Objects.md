@@ -23,12 +23,12 @@ Users and rooms are connected through permanent 'member' and temporary 'occupant
 
 #### occupantOf-hasOccupant link
 ```javascript
-  since: timestamp, /* date and time of joining or entry */
+  startTime: timestamp, /* date and time of joining or entry */
 ```
 #### memberOf-hasMember link
 ```javascript
   role: string(owner|moderator|follower|visitor|none|gagged|banned),
-  roleTime: timestamp, /* date and time of joining or entry */
+  startTime: timestamp, /* date and time of joining or entry */
 
   transitionType: (request|invite|timeout)
   transitionRole: (moderator|follower|owner|gagged|banned|none)
