@@ -64,7 +64,8 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
 ### Join/Part
 ```javascript
   role: (owner|moderator|follower|none) /* optional; only part can specify owner/moderator */
-  requestedRole: (follower) /* optional, only for join */
+  transitionRole: (owner|moderator|follower) /* set by authorizer if immediate transition is not allowed */
+  transitionType: (request)
   text: string /* optional */
 ```
 
@@ -73,9 +74,10 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
   ref:  id, /* The id of the user being admitted or expelled */
   victim: User, /* the user object referred by ref. */
   role: (owner|moderator|follower|none|gagged|banned) /* optional */
-  invitedRole: (follower|moderator|owner) /* only for admit */
+  transitionRole: (follower|moderator|owner)
+  transitionType: (invite|timeout)
+  transitionTime: timestamp
   text: string /* optional */
-  roleUntil: timestamp /* optional; reverse this admit/expel after this timestamp */
 ```
 
 ### Room/User
