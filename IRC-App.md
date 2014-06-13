@@ -19,7 +19,7 @@ IRC params object structure:
 Listen to request from IRC.
 Provide following functions
 - connectBot(room, options, callback)
-- partBot(roomId)
+- partBot(roomId, callback)
 - partUser(roomId, nick)
 - connectUser(roomId, nick, options, callback)
 - say(message)
@@ -39,7 +39,7 @@ Provide following functions
       State Object: 
       ```javascript
       {  
-         rooms: [array],//rooms array
+         room: {object},//rooms Object
          servChanProp: {object},//users and room
          servNick: {object}//map of servNick ---> sbNick
       }
