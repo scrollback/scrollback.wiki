@@ -15,6 +15,10 @@ Objects in scrollback can be broadly divided into those that represent persisten
   params: {
     app1: { /* app-specific configuration */ },
     app2: { /* app-specific configuration */ }
+  },
+  guides: {
+    app1: { /* app-specific client-side configuration */ },
+    app2: { /* app-specific client-side configuration */ }
   }
 }
 ```
