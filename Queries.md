@@ -53,7 +53,7 @@ Returns an array of Threads, sorted by time.
   hasOccupant: string, /* rooms only */
   timezone: {gte: number, lte: number}, /*users only*/
   role: string     /* only for memberOf/hasMember queries; default: all except 'banned' */
-  time: timestamp, /* for memberOf, occupantOf, hasMember, hasOccupant only */
+  startTime: timestamp, /* for memberOf, occupantOf, hasMember, hasOccupant only */
 
   createTime: timestamp,
   before: integer, /* only queries with time or created */
