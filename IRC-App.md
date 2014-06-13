@@ -18,11 +18,11 @@ IRC params object structure:
 ##IRCClient##
 Listen to request from IRC.
 Provide following functions
-- connectBot(room, options, callback)
-- partBot(roomId, callback)
-- partUser(roomId, nick)
-- connectUser(roomId, nick, options, callback)
-- say(message)
+- **connectBot(room, options, callback)**
+- **partBot(roomId, callback)**
+- **partUser(roomId, nick)**
+- **connectUser(roomId, nick, options, callback)**
+- **say(message)**
 
      Message Object: 
      ```javascript 
@@ -32,9 +32,9 @@ Provide following functions
          text: {string}
      }
      ```
-- rename(oldNick, newNick) : rename old nick to new Nick on all IRC servers.
-- newNick(roomId, nick, sbNick) : if suggested nick is changed to sbNick.
-- getCurrentState(callback) : return with current state of server
+- **rename(oldNick, newNick)** : rename old nick to new Nick on all IRC servers.
+- **newNick(roomId, nick, sbNick)** : if suggested nick is changed to sbNick.
+- **getCurrentState(callback)** : return with current state of server
       
       State Object: 
       ```javascript
@@ -44,9 +44,9 @@ Provide following functions
          servNick: {object}//map of servNick ---> sbNick
       }
       ``` 
-- getBotNick(roomId, callback) : returns bot nick as an object i.e data.nick  
-- isUserConnected(sbNick, callback) : returns true or false
-- disconnectUser(sbNick) : disconnect user from all servers.
+- **getBotNick(roomId, callback)** : returns bot nick as an object i.e data.nick  
+- **isUserConnected(sbNick, callback)** : returns true or false
+- **disconnectUser(sbNick)** : disconnect user from all servers.
 
 To call any function remotely client have to pass an object of following type:
 
