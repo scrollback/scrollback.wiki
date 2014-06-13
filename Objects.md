@@ -10,6 +10,7 @@ Objects in scrollback can be broadly divided into those that represent persisten
   picture: url:string,
   createTime: timestamp,
   identities: [string], /* alternate 'ids' for lookup */
+  timezone: integer /* number of minutes offset from UTC */
   sessions: [string],   /* active session ids */
   params: {
     app1: { /* app-specific configuration */ },
