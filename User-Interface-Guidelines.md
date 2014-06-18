@@ -26,6 +26,6 @@ In case of multiple choices being provided to the user, for example "Save" and "
 ### Entry
 Entry widgets can be added with `.entry` (basic styling) and `input`.
 
-Entry widgets can represent different states, `.disabled` and `.error` (e.g.- for i
+Entry widgets can represent different states, `.disabled` and `.error` (e.g.- for invalid input).
 
 Entries are to be used when text input from the user is required.
