@@ -55,6 +55,8 @@ Session objects are created and retrieved by `init` events, and are
   origin: {
     gateway: string,
     /* below: gateway-specific information; non exhaustive */
+    domain: string,
+    path: string,
     client: ip:string /* web, irc gateways */
     server: fqdn:string /* web, irc */
   }
