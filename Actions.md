@@ -51,6 +51,7 @@ Depending on the action type, other fields may be present.
   threads: [{id: string, title: string, score: number}],
   labels: {<string>: number},
   cookies: [string], /* usernames that have given a cookie to this message */
+  updateTime: timestamp /* time of the last update */
   editInverse: [ {text: string, threads: [], labels: {}, cookie: boolean, from: string, time: timestamp } ]
 ```
 
