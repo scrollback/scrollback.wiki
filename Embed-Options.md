@@ -1,16 +1,14 @@
 These options can be specified as properties of the embed config object (the one that is defined as `window.scrollback = { … };` in your embed code. The following properties are available:
 
-### container ###
-
-The id of a DOM element to put the scrollback widget into. Any existing content within it will be removed. If 'container' is not specified, scrollback will appear as a floating widget that can be minimized.
-
 ### position ###
 
 Can be "top", "bottom", "left", "right", "center", "middle", a combination (like "bottom right"), or "custom". Specifies where on the page the floating scrollback widget should be placed. Default is "bottom right". If "custom", no positioning CSS is added and the website is expected to manage the widget positioning.
 
+Note that if there's an element with the id "scrollback-container" on the page, Scrollback will appear within it and this property will have no effect.
+
 ### minimize ###
 
-Boolean. If floating, specifies whether scrollback should start minimized.
+Boolean. Specifies whether scrollback should start minimized (only has effect if there is no scrollback-container on the page)
 
 ### room ###
 
