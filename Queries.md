@@ -23,10 +23,11 @@ Other than that, specific query may have one of these properties:
   time: timestamp,
   before: integer,
   after: integer,
+  updateTime: timestamp,
   q: string
 }
 ```
-Returns an array of Text Messages, sorted by time. If neither since nor until are provided, the most recent messages are returned.
+Returns an array of Text Messages, sorted by time. before or after can not be specified in same query.
 
 ### getThreads ###
 
@@ -39,7 +40,7 @@ Returns an array of Text Messages, sorted by time. If neither since nor until ar
   q: string /* a search string */
 }
 ```
-Returns an array of Threads, sorted by time.
+Returns an array of Threads, sorted by time. before or after can not be specified in same query.
 
 ### getRooms/getUsers ###
 
