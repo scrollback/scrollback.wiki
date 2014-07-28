@@ -19,6 +19,7 @@ Other than that, specific query may have one of these properties:
 {
   to: id,
   label: string,
+  thread: string,
   time: timestamp,
   before: integer,
   after: integer,
