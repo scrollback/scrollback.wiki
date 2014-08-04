@@ -1,4 +1,4 @@
-# User Inteface
+# User Interface
 For consistency, available prebuilt widgets should be used.
 
 ## Concept
