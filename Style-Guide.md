@@ -1,14 +1,11 @@
 # User Interface
-For consistency, available prebuilt widgets should be used.
-
-## Concept
 The UI widgets are building blocks of the application. They have a consistent look and feel across the application.
 
-### Goals
+## Goals
 1. Provide a consistent look and feel
 2. Take advantage of user's previous experience by familiar looking elements
 
-### Size and spacing
+## Size and spacing
 1. The widgets should be touch friendly, with a touch target of minimum **49px**.
 2. The widgets on a page should have a consistent spacing, possibly **1em**.
 
