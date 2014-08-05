@@ -4,12 +4,22 @@
 
 ## Embed ##
 ```html
-<script>
-(function(d,s,p,e,f){
-  this.sb=f=function(){f.q.push(arguments)}; f.q=[];
-  if(p!='https:')p='http:';
-  d.write('<'+s+' src="'+p+'//scrollback.io/sb.js></'+s+'>');
-}(document,'script',location.protocol));
+<script>document.write('<script src="http'+(location.protocol=='https:'?'s':'')+'://scrollback.io/sb.js"><\/script>');</script><script>
+	scrollback.init({
+		form: "toast",
+		display: {
+			minimize: true,
+			rooms: false,
+			threads: false
+		},
+
+		room: "hasgeek",
+		thread: "jsfoo-express-jade-nodejs-workshop",
+		time: 1402877428,
+
+		nick: "jace",
+		jws: "eyJ…CJ9.eyJ…Mn0.vuq…jR0"
+	});
+});
 </script>
-<a class='sb-link'>Discussion powered by <span class='sb-logo'>Scrollback</span></a>
 ```
