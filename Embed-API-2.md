@@ -23,13 +23,13 @@ This shows all the options, even inconsistent ones.
 		container: 'scrollback-container', // for form=canvas
 
 		/** widget options **/
-		showrooms: false,   // can also be true or an array of rooms
-		showthreads: false, // or true
-		showinfo: false,    // or true
-		showpeople: false,  // or true
-		showsearch: false,  // or true
-		alertSound: false,  // or true
-		alertTitle: false,  // or true
+		showrooms: false,   // or an array of rooms
+		showthreads: false,
+		showinfo: false,
+		showpeople: false,
+		showsearch: false,
+		alertSound: false,
+		alertTitle: false,
 
 		/** initial navigation state (see page) **/
 		room: "hasgeek",    // see identifier normalization
