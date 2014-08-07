@@ -1,6 +1,8 @@
+**This specification is a work in progress. None of it has been implemented yet and features may be changed or removed completely without warning.**
+
 ## Goals ##
 * Support single-page apps which need to reinitialize Scrollback without reloading the page
-* Provide APIs to interact with the Scrollback widget using parent page JS
+* Provide APIs for the parent page to interact with the Scrollback widget
 
 ## Embed the Scrollback API##
 ```html
@@ -8,53 +10,68 @@
 (location.protocol=='https:'?'s':'')+
 '://scrollback.io/sb.js"><\/script>');</script>
 ```
-The embed script above loads the Scrollback API onto the page and creates a global function, scrollback. Call this to initialize the widget.
+The embed script above loads the Scrollback API onto the page and creates a global function `scrollback`. Call this with some options to create a widget.
 
 ## Creating a widget ##
 This shows all the options, even inconsistent ones.
 ```html
 <script>
 	var widget = scrollback ({
-		/** iframe positioning **/
+		/** widget position **/
 		form: "toast",
 		minimize: true,
 		container: 'scrollback-container', // for form=canvas
-		showrooms: false,
-		showthreads: false,
 
-		room: "hasgeek", // see identifier normalization
+		/** widget options **/
+		showrooms: false,   // can also be true or an array of rooms
+		showthreads: false, // or true
+		showinfo: false,    // or true
+		showpeople: false,  // or true
+		showsearch: false,  // or true
+		alertSound: false,  // or true
+		alertTitle: false,  // or true
+
+		/** initial navigation state **/
+		room: "hasgeek",    // see identifier normalization
 		thread: "jsfoo-express-jade-nodejs-workshop", // see identifier normalization
 		time: 1402877428,
 
+		/** single sign-on **/
 		nick: "jace",
 		jws: "eyJ…CJ9.eyJ…Mn0.vuq…jR0" // For single sign-on, see below.
 	});
 </script>
 ```
-All the properties of the settings object are optional. The returned widget can be used to make other API calls.
+All the properties of the settings object are optional. The returned `widget` object can be used to make other API calls.
 
 ## Identifier normalization ##
 
 ## Widget API ##
 **TODO: security review**
 
-The Widget API provides fine grained control but should be unnecessary for most use cases.
+The Widget API provides fine grained control but should be unnecessary for most use cases. It provides four primary groups of functionality: navigation, single sign on, following rooms and widget control.
 
-### widget#getState(callback) ###
-Retrieves the current room, thread, timestamp, dialog, tab or view. The callback receives one parameter, the navigation state.
-Security: Room
+This API is not yet designed to provide access to the content of rooms.
 
-### widget#setState(navigationState) ###
-Moves to the specified room, thread, timestamp, dialog, tab or view.
+### widget#navigation([navState: object]) ###
+Gets and sets the navigation state object containing the current room, thread, timestamp, dialog, tab or view.
+Security: Room for get, None for set.
+
+### widget#following([room: string,][value: boolean]) ###
+Gets and sets whether the current user is following the current or specified room.
+Security: Room and User for both get and set.
+
+### widget#signin(authTokens: object or false) ###
+Perform signin. To sign out, call with false.
+Security: User
+
+### widget#options([options: object]) ###
+Gets and changes widget settings, like showing and hiding components or changing notification settings.
 Security: None
 
-### widget#onNavigate(callback) ###
-
-### widget#join(callback) and widget#part(callback) ###
-Makes the current user a follower of the current room or has them leave it.
 
 
 ## Security Model ##
-- The domain of the is verified using challenge-respose via origin-restricted inter-iframe messaging, i.e. the domain can be spoofed only on browsers under the control of an attacker.
-- Rooms can specify a whitelist of domains. Only API calls from whitelisted domains are allowed to perform sensitive actions affecting these rooms.
-- Users can whitelist or blacklist domains to "sign in" for them. Only non-blacklisted domains can perform SSO as the user, and sign-in from non-whitelisted domains will cause a notice to be sent to the user. Sensitive actions affecting a user is only allowed from a domain if it signed them in.
+- The domain of the is verified using origin-restricted inter-iframe messaging, i.e. the domain can be spoofed only on browsers under the control of an attacker.
+- **Room**: Rooms can specify a whitelist of domains. Only API calls from whitelisted domains are allowed to perform sensitive actions affecting these rooms.
+- **User**: Users can whitelist or blacklist domains to "sign in" for them. Only non-blacklisted domains can perform single sign-in as the user, and sign-in from non-whitelisted domains will cause a notice to be sent to the user. Sensitive actions affecting a user is only allowed from a domain if it signed them in.
