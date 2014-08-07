@@ -31,20 +31,20 @@ This shows all the options, even inconsistent ones.
 		alertSound: false,  // or true
 		alertTitle: false,  // or true
 
-		/** initial navigation state **/
+		/** initial navigation state (see page) **/
 		room: "hasgeek",    // see identifier normalization
-		thread: "jsfoo-express-jade-nodejs-workshop", // see identifier normalization
+		thread: "jsfoo-express-jade-nodejs-workshop",
 		time: 1402877428,
 
 		/** single sign-on **/
 		nick: "jace",
-		jws: "eyJ…CJ9.eyJ…Mn0.vuq…jR0" // For single sign-on, see below.
+		jws: "eyJ…CJ9.eyJ…Mn0.vuq…jR0" // See single sign-on
 	});
 </script>
 ```
 All the properties of the settings object are optional. The returned `widget` object can be used to make other API calls.
 
-## Identifier normalization ##
+Some of the options above are explained in more detail in [[Navigation State]], [[Identifier Normalization]], [[Single Sign-On]]
 
 ## Widget API ##
 **TODO: security review**
@@ -69,9 +69,7 @@ Security: User
 Gets and changes widget settings, like showing and hiding components or changing notification settings.
 Security: None
 
-
-
 ## Security Model ##
-- The domain of the is verified using origin-restricted inter-iframe messaging, i.e. the domain can be spoofed only on browsers under the control of an attacker.
+- The origin of the calling code is verified using origin-restricted inter-iframe messaging, i.e. the domain can be spoofed only on browsers under the control of an attacker.
 - **Room**: Rooms can specify a whitelist of domains. Only API calls from whitelisted domains are allowed to perform sensitive actions affecting these rooms.
 - **User**: Users can whitelist or blacklist domains to "sign in" for them. Only non-blacklisted domains can perform single sign-in as the user, and sign-in from non-whitelisted domains will cause a notice to be sent to the user. Sensitive actions affecting a user is only allowed from a domain if it signed them in.
