@@ -67,21 +67,21 @@ Gets and sets the navigation state object containing the current room, thread, t
 ### widget#following([room: string,][value: boolean, [callback: function]]) ###
 Gets and sets whether the current user is following the current or specified room.
 - `widget.following()` returns true if the current user is following the current room, false otherwise.
-- `widget.following('hasgeek') returns if the current user is following the hasgeek room.
-- `widget.following(true, callback) makes the current user follow the current room and triggers the callback when confirmation is received from the server.
-- `widget.following('hasgeek', false) makes the current user unfollow the current room.
+- `widget.following('hasgeek')` returns if the current user is following the hasgeek room.
+- `widget.following(true, callback)` makes the current user follow the current room and triggers the callback when confirmation is received from the server.
+- `widget.following('hasgeek', false)` makes the current user unfollow the current room.
 - Security: Room and User consent required.
 
 ### widget#signin(authTokens: object or false, [callback: function]) ###
 Perform signin. To sign out, call with false.
-- widget.signin({nick: 'jace'}, callback) attempts to change the guest nickname to jace
-- widget.signing({jws: '…', nick: 'jace'}) attempts to sign in using the email address in the jws, and suggests the nickname ‘jace’ if the user is new. The user is always given an option to change this before his/her account is created.
+- `widget.signin({nick: 'jace'}, callback)` attempts to change the guest nickname to jace, and calls back when done.
+- `widget.signing({jws: '…', nick: 'jace'})` attempts to sign in using the email address in the jws, and suggests the nickname ‘jace’ if the user is new. The user is always given an option to change this before his/her account is created.
 - Security: User consent (not blacklisted) required for jws login.
 
 ### widget#options([options: object]) ###
 Gets and changes widget settings, like showing and hiding components or changing notification settings.
-- widget.options() returns an object with all the options with their current values.
-- widget.options(changes) updates the options that are specified.
+- `widget.options()` returns an object with all the options with their current values.
+- `widget.options(changes)` updates the options that are specified.
 - Security: None
 
 ## Security Model ##
