@@ -12,7 +12,7 @@ Single Sign On: Provides an *assertion* containing the email address of the curr
 
 This option is only enabled for whitelisted domains, and additionally has the following restrictions:
 
-1. A user who has signed in using jws can only talk in rooms embedded on the website. If they navigate to any other room or to other parts of the scrollback such as the user preferences screen, they will be prompted to sign in using facebook or persona.
+1. A user who has signed in using jws can only talk in rooms that trust (have whitelisted) the embedding website. If they navigate to any other room or to other parts of the scrollback such as the user preferences screen, they will be prompted to sign in using facebook or persona.
 
 2. Users may whitelist or blacklist websites that may sign them in. If the website is neither whitelisted nor blacklisted by the user, sign in will succeed but the user will receive an email informing them that their account was signed into from this website. The email will contain links to help the user add this site to the whitelist or blacklist.
 
