@@ -1,3 +1,5 @@
+Single-sign on is performed by passing the `nick` and/or `jws` options via the [Embed API](../Embed API 2)
+
 ### nick ###
 
 Pseudo Single Sign On: Suggests a nickname for the current user, which will be assigned if they would otherwise have an auto-generated nickname. This option will have no effect if the user is signed into Scrollback, has manually chosen a nickname (even on another website) or was assigned a nickname due to another website’s suggestion.
@@ -6,7 +8,7 @@ In the latter two cases only occur if the user loads your site while another tab
 
 ### jws ###
 
-Single Sign On: Provides an *assertion* containing the email address of the current user in the form of a JSON Web Signature (JWS), which must be generated and cryptographically signed on the server-side. This will sign the user into Scrollback using that email address. If no account with that email address exists, one will be created automatically. If the user is already signed in using some other account, they will be prompted to pick an account to continue with.
+Single Sign On: Provides an *assertion* containing the email address of the current user in the form of a JSON Web Signature (JWS), which must be generated and cryptographically signed on the server-side. This will sign the user into Scrollback using that email address. If no account with that email addr|ess exists, one will be created automatically. If the user is already signed in using some other account, they will be prompted to pick an account to continue with.
 
 This option is only enabled for whitelisted domains, and additionally has the following restrictions:
 
