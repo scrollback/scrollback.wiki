@@ -16,6 +16,10 @@ We use a *#33ccaa* as our accent color.
     HSL - hsl(166.7°, 60%, 50%)
     HSV - hsv(166.7°, 75%, 80%)
 
+## Logo
+
+   // TODO
+
 ## User Interface
 The UI widgets are building blocks of the application. They have a consistent look and feel across the application.
 
