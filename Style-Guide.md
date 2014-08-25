@@ -9,12 +9,12 @@ We use the Open Sans font for our designs. The weight of the font is 400 for bod
 ## Colors
 We use a *#33ccaa* as our accent color.
 
-Hex triplet - #3ca
-RGB Decimal - rgb(51, 204, 170)
-RGB Percent - rgb(20%, 80%, 66.7%)
-CMYK - cmyk(75, 0, 17, 20)
-HSL - hsl(166.7°, 60%, 50%)
-HSV - hsv(166.7°, 75%, 80%)
+    Hex triplet - #3ca
+    RGB Decimal - rgb(51, 204, 170)
+    RGB Percent - rgb(20%, 80%, 66.7%)
+    CMYK - cmyk(75, 0, 17, 20)
+    HSL - hsl(166.7°, 60%, 50%)
+    HSV - hsv(166.7°, 75%, 80%)
 
 ## User Interface
 The UI widgets are building blocks of the application. They have a consistent look and feel across the application.
