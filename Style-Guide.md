@@ -18,7 +18,7 @@ We use a *#33ccaa* as our accent color.
 
 ## Logo
 
-   // TODO
+`// TODO`
 
 ## User Interface
 The UI widgets are building blocks of the application. They have a consistent look and feel across the application.
