@@ -14,7 +14,7 @@ Events can be broadly classified into those that write data, known as [[Actions]
 
 In addition, some apps may emit "Custom events" that other apps may listen to; for example, "custom-emitter/sign-up" is raised when a new user account is created.
 
-One important custom events is [["http-init"-Event]] which is raised by the http app soon after all the apps are initialized. Other apps may listen to this to to register url handlers. For example, twiiter app may use this to register url handler for login.
+One important custom events is [[http-init Event]] which is raised by the http app soon after all the apps are initialized. Other apps may listen to this to to register url handlers. For example, twiiter app may use this to register url handler for login.
 
 ### Client event types ###
 
