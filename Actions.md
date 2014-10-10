@@ -25,6 +25,7 @@ After “Entity Loader”:
   time: timestamp,
   session: string, /* the session id */
   resource: string /* the resource (gateway specific identifier) */
+  origin: { gateway: string, /* gateway-specific properties */ }
 }
 ```
 
