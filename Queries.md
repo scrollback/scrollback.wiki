@@ -18,13 +18,12 @@ Other than that, specific query may have one of these properties:
 ```javascript
 {
   to: id,
-  label: string,
   thread: string,
+  label: string,
   time: timestamp,
-  before: integer,
-  after: integer,
   updateTime: timestamp,
-  q: string
+  before: integer,
+  after: integer
 }
 ```
 Returns an array of Text Messages, sorted by time. before or after can not be specified in same query.
@@ -34,10 +33,12 @@ Returns an array of Text Messages, sorted by time. before or after can not be sp
 ```javascript
 {
   to: id,
+  q: string, /* a search string */
   time: timestamp,
+  updateTime: timestamp,
   before: integer,
   after: integer,
-  q: string /* a search string */
+
 }
 ```
 Returns an array of Threads, sorted by time. before or after can not be specified in same query.
