@@ -8,6 +8,25 @@ var email = (new require('../lib/email.js')(email.auth));
 ####functions
   - email.send(from, to, subject, html, callback)
 
+### SbError.js ###
+
+SbError allows the developer to add a custom payload as part of an Error that is thrown. Javascript Error objects only have a simple text message as a payload, however at times it is useful to have more information relevant to what caused the error to be included in the Error Object. 
+
+SbError extends the standard Javascript Error object and is backward compatible with it. Thus, it can be used wherever the standard Javascript Error is used.
+
+#### Usage:
+```javascript
+var SbError = require('../lib/SbError.js');
+
+try {
+    function divide(dividend, divisor) {
+        if (divisor === 0) throw new SbError('ERR_DIVIDE_BY_0', {source: 'divide.js', foo: "baz"})
+    }
+} catch (e) {
+      console.log("Caught error ", e.message, "Source of error is ", e.source, "e.foo =", e.foo);
+}
+
+```
 ###logger.js###
 It provides a single logger for the whole application.
 It depends on the ```process.node.env``` variable. ```process.node.env``` should be ```production``` for production and ```dev``` for development. 
