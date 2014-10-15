@@ -10,7 +10,7 @@ var email = (new require('../lib/email.js')(email.auth));
 
 ### SbError.js ###
 
-SbError provides the developer the option to add a custom payload as part of an Error that is thrown. Javascript Error objects only have a simple text message as a payload, however at times it is useful to have more information relevant to what caused the error to be included in the Error Object. 
+SbError provides the developer the option to add a custom payload as part of an Error that is thrown. The standard Javascript Error object provides just an error message as a payload, however at times it becomes useful to have more information relevant to what caused the error to be included in the Error Object. 
 
 SbError extends the standard Javascript Error object and is backward compatible with it. Thus, it can be used wherever the standard Javascript Error is used.
 
