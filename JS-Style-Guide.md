@@ -16,8 +16,6 @@ var bar = foo(first, second,
 ```
 where you must align a line to a specific point on the previous line (using spaces or tabs). When that is unavoidable, use [Smart tabs](http://www.emacswiki.org/SmartTabs), where you first put the same number of tabs as the previous line, then add spaces to align.
 
-A special case is functions with long conditions.
-
 # Punctuation #
 * Use single quotes for string literals.
 * Always end statements with semicolons.
@@ -25,9 +23,30 @@ A special case is functions with long conditions.
 * Never put spaces on either side of `.`.
 * Always add spaces on either side for `=` and comparison operators.
 * Prefer adding spaces on either side of arithmetic operators when space is available. Modulate the use of spaces to show grouping.
-* Add a space before `(` and `[` in function declarations, but not in function calls or array/object lookups.
+* Add a space before `(` and `[` in function or array declarations, but not in function calls, array/object lookups or conditional and looping blocks.
 * Don’t add spaces after `(`, `[` or `{`, or before `)`, `]` or `}`.
 * When breaking long lines, always break after an operator.
+
+# Conditionals and Loops #
+* The basic principle is that it should be possible to insert a statement on any line without changing the behavior of existing statements of 
+* Single-line conditionals and loops that entirely fit on a single line are okay.
+ * Except when it is an `if` with an `else` clause.
+* Otherwise, use braces.
+
+Examples:
+```javascript
+if(err) throw err; // Okay
+
+if(err)
+    throw err; // Not okay.
+
+if(connected) socket.send(data);
+else queue(data);  // Not okay.
+
+if(connected) {
+  socket.send(data);
+} else queue(data); // Okay
+```
 
 # Naming #
 * Be consistent, predictable and boring.
