@@ -6,6 +6,8 @@ We use the Open Sans font for our designs. The weight of the font is 400 for bod
 
 [Open Sans in Google fonts](https://www.google.com/fonts/specimen/Open+Sans)
 
+### Letter case: Scrollback is a single word and a proper noun. The ‘S’ is always uppercase. The ‘b’ is always lowercase.
+
 ## Colors
 We use a *#33ccaa* as our accent color.
 
@@ -18,7 +20,8 @@ We use a *#33ccaa* as our accent color.
 
 ## Logo
 
-`// TODO`
+The Scrollback logos can be found [here](https://drive.google.com/folderview?id=0BzKyJbUtt_IaM0U0RjJDZ2paUkU&usp=sharing)
+The Scrollback logo may be used on light backgrounds on media that support full colour
 
 ### Logo size and placement
 
