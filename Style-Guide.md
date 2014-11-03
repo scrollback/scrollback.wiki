@@ -35,10 +35,6 @@ The logo usage will depend on the following:
 | Very dark  	| No        	| White           	| Green          	|
 | Very dark  	| Yes       	| White           	| White             	|
 
-### Logo size and placement
-
-`// TODO`
-
 ## Icons and other imagery
 `// TODO`
 
