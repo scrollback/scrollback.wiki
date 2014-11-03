@@ -25,8 +25,10 @@ The Scrollback logos can be found [here](https://drive.google.com/folderview?id=
 
 The logo usage will depend on the following:
 
-|           Background   	| 	Characteristics 
-|Brightnes	|Colorful?	| Text Color | Up arrow color |
+| Background 	| 	        | Characteristics             |
+| ------------- |               |---------------------------- |
+| Brightnes	| Colorful?	| Text Color | Up arrow color |
+|---------------|---------------|------------|----------------|
 | Very light  	| No   	        | Black      | Green  	      |
 | Very light   	| Yes  	        | Black	     | Black  	      |
 | Light 	| Any   	| Black      | Black   	      |
