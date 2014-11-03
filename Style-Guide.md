@@ -23,7 +23,16 @@ We use a *#33ccaa* as our accent color.
 
 The Scrollback logos can be found [here](https://drive.google.com/folderview?id=0BzKyJbUtt_IaM0U0RjJDZ2paUkU&usp=sharing).
 
-The Scrollback logo may be used on light backgrounds on media that support full colour
+The logo usage will depend on the following:
+
+|           Background   	| 	Characteristics 
+|Brightnes	|Colorful?	| Text Color | Up arrow color |
+| Very light  	| No   	        | Black      | Green  	      |
+| Very light   	| Yes  	        | Black	     | Black  	      |
+| Light 	| Any   	| Black      | Black   	      |
+| Dark  	| Any   	| White      | White  	      |
+| Very dark  	| No  	        | White      | Green  	      |
+| Very dark     | Yes           | White      | White          |
 
 ### Logo size and placement
 
