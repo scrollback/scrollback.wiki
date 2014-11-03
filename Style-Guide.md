@@ -33,7 +33,7 @@ The logo usage will depend on the following:
 | Light      	| Any       	| Black           	| Black          	|
 | Dark       	| Any       	| White           	| White          	|
 | Very dark  	| No        	| White           	| Green          	|
-| Very dark  	| Yes       	| White           	|                	|
+| Very dark  	| Yes       	| White           	| White             	|
 
 ### Logo size and placement
 
