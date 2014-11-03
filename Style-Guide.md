@@ -20,6 +20,17 @@ We use a *#33ccaa* as our accent color.
 
 `// TODO`
 
+### Logo size and placement
+
+`// TODO`
+
+## Icons and other imagery
+`// TODO`
+
+## Copy-writing guidelines
+`// TODO`
+
+
 ## User Interface
 The UI widgets are building blocks of the application. They have a consistent look and feel across the application.
 
