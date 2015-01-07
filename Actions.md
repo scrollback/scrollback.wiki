@@ -60,6 +60,7 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
 
 ### Back/Away
 ```javascript
+  status: (online | offline | inactive)
   text: string /* optional */
 ```
 
