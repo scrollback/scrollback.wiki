@@ -42,12 +42,11 @@ Returns an array of Text Messages, sorted by time. before or after can not be sp
 }
 ```
 Returns an array of Threads, sorted by time. before or after can not be specified in same query.
-
-### getRooms/getUsers ###
+### getRooms/getUsers/getEntities ###
 
 ```javascript
 {
-  ref: string,//'me' for current active user
+  ref: string | array,//'me' for current active user
   identity: string, /* a full identity string or just the 'app' part */
 
   memberOf: string, /* users only */
