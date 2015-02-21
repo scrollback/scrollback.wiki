@@ -85,6 +85,8 @@ Gets and changes widget settings, like showing and hiding components or changing
 - Security: None
 
 ## Security Model ##
-- The origin of the calling code is verified using origin-restricted inter-iframe messaging, i.e. the domain can be spoofed only on browsers under the control of an attacker.
-- **Room**: Rooms can specify a whitelist of domains. Only API calls from whitelisted domains are allowed to perform sensitive actions affecting these rooms.
-- **User**: Users can whitelist or blacklist domains to "sign in" for them. Only non-blacklisted domains can perform single sign-in as the user, and sign-in from non-whitelisted domains will cause a notice to be sent to the user. Sensitive actions affecting a user is only allowed from a domain if it signed them in.
+- The origin of the calling code is verified using origin-restricted inter-iframe messaging.
+- **Room**: Rooms can specify a whitelist of origins. Only API calls from whitelisted origins are allowed to perform sensitive actions affecting these rooms. Room configurations can control whether some actions (e.g. viewing messages) should be treated as sensitive.
+- **User**: Users can whitelist or blacklist origins to "sign in" for them. Only non-blacklisted origins can perform single sign-in as the user. Sign-in from non-whitelisted origins will cause a notice to be sent to the user. Sensitive actions affecting a user is only allowed from the origin that signed them in — i.e. you must provide a valid JWS token while creating a widget before calling any sensitive action on it.
+
+If a room or user is created through an API call from a particular origin, that origin is automatically whitelisted for that entity.
