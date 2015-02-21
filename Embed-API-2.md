@@ -1,4 +1,4 @@
-**This specification is a work in progress. None of it has been implemented yet and features may be changed or removed completely without warning.**
+**This specification is a work in progress. Some of it has not been implemented yet and features may be changed or removed completely without warning.**
 
 ## Goals ##
 * Support single-page apps which need to reinitialize Scrollback without reloading the page
