@@ -58,7 +58,7 @@ Handles the connections to IRC servers, sends outgoing messages.
 - Listens to: all messages
 - Emits: most messages; rooms query (on init),room event
 
-### email ###
+### [email](Email App) ###
 Sends out daily digests, welcome emails and "you've been mentioned" emails.
 - Listens to: text, back, away messages
 
