@@ -53,9 +53,9 @@ I might be missing a few things still.
 ```
 {
     nav: {
-        mode, tab, view,
+        mode,
         room, thread,
-        query, dialog,
+        query, dialog, dialogState,
        
         textRange: {time, above, below},
         threadRange: {time, above, below}
