@@ -5,7 +5,8 @@ While writing new module ```foo``` make a file ```foo-test.js``` inside that mod
 Add ``` require("../foo/foo-test.js") ``` to ```test/test.js```
 
 Example: ```recommendation-test.js```
-```
+``` javascript
+
 /* jshint mocha: true */
 var core = new (require('ebus'))();
 var assert = require('assert');
@@ -77,5 +78,5 @@ module.exports = function(capabilities, options) {
 
 ```
 Add this new file to ```test/config.sample.js``` and ```test/config.js``` and Then run ``` mocha test/selenium/test.js``` from scrollback directory. 
-test/selenium/test-utils.js can be used common operations like sign-in, sign-out etc.
+```test/selenium/test-utils.js``` can be used common operations like sign-in, sign-out etc.
 
