@@ -75,10 +75,15 @@ Sends emails to the scrollback team when interesting things happen (e.g. new dep
 Stores a cache of rooms and users.
 - Listens to: all messages and queries
 
+### [storage] (Storage App) ###
+Stores messages, room and users etc. Handle queries.
+Listens to: all actions and queries
+
 ### leveldb-storage ###
 Stores messages, maintains rooms and users, handles queries.
 - Listens to: all messages and queries
 - Throws: ERR_DATABASE (for queries only)
+- Deprecated: See [storage](Storage App)
 
 ### analytics ###
 Uses the google analytics API to store analytics data.
