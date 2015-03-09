@@ -76,8 +76,8 @@ Stores a cache of rooms and users.
 - Listens to: all messages and queries
 
 ### [storage] (Storage App) ###
-Stores messages, room and users etc. Handle queries.
-Listens to: all actions and queries
+- Stores messages, room and users etc. Handle queries.
+- Listens to: all actions and queries
 
 ### leveldb-storage ###
 Stores messages, maintains rooms and users, handles queries.
