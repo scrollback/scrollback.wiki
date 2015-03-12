@@ -32,7 +32,7 @@ This shows all the options. Note that many options clash, so this example is som
 		alertTitle: false,
 
 		/** initial navigation state (see page) **/
-		roomName: "hasgeek",    // see identifier normalization
+		room: "hasgeek",    // see identifier normalization
 		thread: "jsfoo-express-jade-nodejs-workshop",
 		time: 1402877428,
 		tab: 'people',
