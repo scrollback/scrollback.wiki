@@ -9,7 +9,7 @@ If the room doesn't exist, you will be asked to "_SIGN IN_" to create the room.
 
 ## Room Settings
 
-1. In the "_Info_" tab, click on "_Configure Room_". You will see a list of options which take you to various settings you can change. You can also directly access this tab with the address `https://scrollback.io/<ROOM_NAME>/edit?tab=general` where <ROOM_NAME> is to be replaced with the name of the room that you have already created.
+In the "_Info_" tab, click on "_Configure Room_". You will see a list of options which take you to various settings you can change. You can also directly access this tab with the address `https://scrollback.io/<ROOM_NAME>/edit?tab=general` where <ROOM_NAME> is to be replaced with the name of the room that you have already created.
 
 ## Embed Scrollback Room
 
