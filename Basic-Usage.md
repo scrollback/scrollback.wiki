@@ -4,8 +4,9 @@
 1. Click on "_Get Started_"
 1. Type a name for the room you want to create
 1. Click on "_Go_". 
-If a room by the name exists, you will be taken to the room.
 If the room doesn't exist, you will be asked to "_SIGN IN_" to create the room.
+
+__Note__ that name space includes both user and room names. So If you to try to create a room and that name has already been taken up as either room or user, you will not be able to create that room. If the name was that of a existing, you will be taken to the room. If the name given was the name of a user, then you will be shown that profile page.
 
 ## Room Settings
 
