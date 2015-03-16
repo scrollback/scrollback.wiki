@@ -17,4 +17,4 @@ You can embed any Scrollback room in your webpage/blog. To get the embed code sn
 
 1. Navigate to Info tab, click on "_Share & Embed_".
 1. Under the section "_Embed options_", you can optionally customize the embed to start minimized, choose between two types of widge appearence or match the widget titlebar background color to your website.
-1. You can now copy the code shown next to "_Embed code_" and paste it in your webpage’s code, just inside the `<head>` tag.
+1. You can now copy the code shown next to "_Embed code_" and paste it in your webpage’s code, any where inside the `<head>` tag.
