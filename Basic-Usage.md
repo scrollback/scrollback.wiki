@@ -1,7 +1,20 @@
-To **create a room** on Scrollback, go to scrollback.io, click “Get Started”, type the room name that you want, and click Submit. If a room with that name already exists, it will be shown; otherwise, a message saying that the room is available will be shown. After signing into your Scrollback account (or creating a user account if you don’t have one) you click “Create Room”.
+### Create Room
 
-To **change the settings** of your newly created room, select the “info” tab (“i” in a circle) and click the “Configure Room” button. You will see a list of links which take you to various settings you can change.
+1. Visit [scrollback.io](http://scrollback.io)
+1. Click on "Get Started"
+1. Type a name for the room you want to create
+1. Click on "Go". 
+If a room by the name exists, you will be taken to the room.
+If the room doesn't exist, you will be asked to "SIGN IN" to create the room.
 
-To **embed your scrollback room** in your website, go to the settings page as above and click the “Embed” link. Copy the code shown and paste it in your webpage’s code, just inside the `<head>` tag. See advanced [[Embed Options]].
+## Room Settings
 
-To **change your preferences**, click your picture in the top right corner and choose “Account Settings”. You must be signed in to do this.
+1. In the "Info" tab, click on "Configure Room". You will see a list of options which take you to various settings you can change. You can also directly access this tab with `https://scrollback.io/<ROOM_NAME>/edit?tab=general` where <ROOM_NAME> is to be replaced with the name of the room that you have already created.
+
+## Embed Scrollback Room
+
+You can embed any Scrollback room in your webpage/blog. To get the embed code snippet:
+
+1. Navigate to Info tab, click on "Share & Embed".
+1. Under the section "Embed options", you can optionally customize the embed to start minimized, choose between two types of widge appearence or match the widget titlebar background color to your website.
+1. You can now copy the code shown next to "Embed code" and paste it in your webpage’s code, just inside the `<head>` tag.
