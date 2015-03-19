@@ -19,6 +19,10 @@ Each action and query is transformed to a new query that is used to generate sql
    ], // only for update query
    iterate: {
 	keys: [], start: [], reverse: boolean, limit: number
+    },
+    insert: {
+        key1: value1,
+        key2: value2
     }
 }
 ```
