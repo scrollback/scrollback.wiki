@@ -62,32 +62,41 @@ I might be missing a few things still.
     },
    
     context: {
-        embed, platform,
-        /* customizations */
+        env, embed
     },
+
+    app: {
+        connectionStatus: "online | disconnected | connecting",
+        cta: "",
+        dismissedCtas: [], ...
+    }
    
     user: "userid",
     session: "",
    
     /* content caches below */
-   
-    content: {
-        roomx: {
-            textRanges: [{start, stop}],
-            texts: [],
-            threadRanges: [{start, stop}],
-            threads: []
-        },
-        roomx_thready: {
-            textRanges: [{start, stop}],
-            texts: []
-        }
-    },
-   
+    
+    texts: { 
+        "roomid": [
+            { start, end, items: [] },
+            { start, end, items: [] },
+        ],
+        "roomid_threadids": [
+            { start, end, items: [] },
+            { start, end, items: [] },
+        ]
+    }
+    threads: { ... },
     entities: {
         userx: { /* user props */, memberOf: [/* links */] },
         roomy: { /* room props */, hasMember: [/* links */] },
         userx_roomy: { present, /* membership props */}
+    },
+    indexes: {
+        userRooms: { satya164: [] }
+        roomUsers: { scrollback: [] },
+        textsById: {},
+        threadsById: {}
     }
 }
 ```
