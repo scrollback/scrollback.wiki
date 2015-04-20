@@ -66,7 +66,7 @@ I might be missing a few things still.
         /* customizations */
     },
    
-    user: { /* user props */ },
+    user: "userid",
     session: "",
    
     /* content caches below */
