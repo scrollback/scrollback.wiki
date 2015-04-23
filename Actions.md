@@ -62,12 +62,12 @@ Depending on the action type, other fields may be present.
 ### Text
 ```javascript
   text:   string,
-  mentions: [string],
-  threads: [{id: string, title: string, score: number}],
-  labels: {<string>: number},
-  cookies: [string], /* usernames that have given a cookie to this message */
+  mentions: [id],
+  thread: id,
+  tags: [string],
+  upvoters: [id], /* usernames that have given a cookie to this message */
+  flaggers: [id],
   updateTime: timestamp /* time of the last update */
-  editInverse: [ {text: string, threads: [], labels: {}, cookie: boolean, from: string, time: timestamp } ]
 ```
 
 Edit inverse is an array of "undo" operations that reverses the edits that have been made on this text. Undo objects have the same schema as Edit actions, excluding several fields. The latest edit will be the last element of the array.
