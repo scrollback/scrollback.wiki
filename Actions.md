@@ -1,5 +1,19 @@
 Actions represent state transitions; The text action is also an entity that can be modified and queried. All actions have some common fields.
 
+Client->server protocol
+```javascript
+{
+  id:   string,
+  type: string(text|back|away|join|part|admit|expel|room|user|edit|init),
+  to:   id,
+  time: timestamp, // not really necessary, ignored
+  session: string, // mandatory in init, ignored for all others
+  resource: string, // do not use on client at all
+  origin: { gateway: string, /* gateway-specific properties */ } // mandatory on init, ignored for all others
+}
+```
+
+
 Before reaching the “Entity Loader” app:
 ```javascript
 {
