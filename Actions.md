@@ -107,9 +107,8 @@ Edit inverse is an array of "undo" operations that reverses the edits that have 
   ref:    id,
   old:    Text /* the original text, loaded by entity loader. */
   text:   string,
-  threads: [{id: string, title: string, score: number}],
-  labels: {<string>: number},
-  cookie: boolean
+  thread: string,
+  tags: {string, string...string}
 ```
 
 Text changes the content of the underlying text object; Threads can be used to add, edit or remove a thread candidate (to delete, set score to null). Labels can be used to add, edit or remove a label (e.g. abusive, hidden, sticky, announcement), and Cookie can be used to give or withdraw a cookie (gamification).
