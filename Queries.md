@@ -65,3 +65,6 @@ Returns an array of Threads, sorted by time. before or after can not be specifie
 ```
 Returns an array of Rooms or Users. Example: `core.emit('getRooms', {}, handleResponse);`
 
+### getNotes ###
+
+Returns an array of [notifications](Objects#notifications) relevant to the current user. Example: `core.emit('getNotes`, {}, handleResponse);`
