@@ -124,3 +124,20 @@ Text changes the content of the underlying text object; Threads can be used to a
   origin: { /* session origin object; see Session object for schema */ }
 ```
 An init action is emitted by interactive 'gateway' apps, to signal the creation or update of a user [session](Objects#sessions). Other apps, such as  storage apps, are responsible for adding the other properties.
+
+### Note
+
+```javascript
+  to: user.id, /* id of the user receiving the notification */
+  action: "text", /* type of the action which triggered the notification */
+  notetype: "mention", /* type of the notification */
+  group: "string", /* id to group notifications, (roomid or roomid/threadid, depending on action) */
+  score: 4, /* importance of the notification */
+  time: 1433752396398, /* timestamp */
+  count: 1, /* number of notifications in the group */
+
+  /* additional fields if count = 1 /*
+  ref: action.id, /* id of the action which generated the notification */
+  notedata: {} /* JSON object representing a basic action-like object */
+```
+Notifications are generated when something of importance to the user happens.
