@@ -67,4 +67,4 @@ Returns an array of Rooms or Users. Example: `core.emit('getRooms', {}, handleRe
 
 ### getNotes ###
 
-Returns an array of [notifications](Objects#notifications) relevant to the current user. Example: `core.emit('getNotes`, {}, handleResponse);`
+Returns an array of [notifications](Objects#notifications) relevant to the current user. Example: `core.emit('getNotes', {}, handleResponse);`
