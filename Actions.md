@@ -136,7 +136,7 @@ An init action is emitted by interactive 'gateway' apps, to signal the creation 
   time: 1433752396398, /* timestamp */
   count: 1, /* number of notifications in the group */
 
-  /* additional fields if count = 1 /*
+  /* additional fields if count = 1 */
   ref: action.id, /* id of the action which generated the notification */
   notedata: {} /* JSON object representing a basic action-like object */
 ```
