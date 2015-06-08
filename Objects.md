@@ -77,3 +77,7 @@ The title will be part of URLs and will be transformed into headings, etc.
   endTime: timestamp
 }
 ```
+
+### Notifications ###
+
+See the [Note Action](Actions#note)
