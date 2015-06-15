@@ -131,7 +131,7 @@ An init action is emitted by interactive 'gateway' apps, to signal the creation 
   to: user.id, /* id of the user receiving the notification */
   noteType: "mention", /* type of the notification */
   group: "string", /* id to group notifications, (roomid or roomid/threadid, depending on action) */
-  score: 4, /* importance of the notification */
+  score: 40, /* importance of the notification */
   time: 1433752396398, /* timestamp */
   count: 1, /* number of notifications in the group */
   ref: action.id, /* id of the action which generated the notification, id of latest action if grouped */
