@@ -8,7 +8,7 @@
 ```html
 <script>document.write('<script src="http'+
 (location.protocol=='https:'?'s':'')+
-'://scrollback.io/sb.js"><\/script>');</script>
+'://scrollback.io/s/sb.js"><\/script>');</script>
 ```
 The embed script above loads the Scrollback API onto the page and creates a global function `scrollback`. Call this with some options to create a widget.
 
@@ -35,10 +35,9 @@ This shows all the options. Note that many options clash, so this example is som
 		room: "hasgeek",    // see identifier normalization
 		thread: "jsfoo-express-jade-nodejs-workshop",
 		time: 1402877428,
-		tab: 'people',
 		mode: 'settings',
-		view: 'meta',
 		dialog: 'signin',
+		dialogState: {},
 
 		/** navigation options **/
 		createRoom: false,
