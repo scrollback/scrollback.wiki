@@ -1,4 +1,7 @@
+**NOTE:** The Scrollback server needs to be running behind `nginx` for IRC to work, as `nginx` adds the `x-forwarded-for` to the request header.
+
 IRC app consist of 2 different processes (client and server) which communicate through TCP sockets. 
+
 ##IRC##
 Communicate to IRCClient through Object exchanging.
 
